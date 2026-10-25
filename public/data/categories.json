@@ -1,0 +1,82 @@
+[
+  {
+    "id": "de-thi",
+    "name": "Đề thi & Bài tập",
+    "description": "Ngân hàng đề thi giữa kỳ, cuối kỳ có đáp án chi tiết, đề kiểm tra học phần và nộp bài Azota",
+    "icon": "file-check-2",
+    "color": "amber",
+    "order": 1
+  },
+  {
+    "id": "azota",
+    "name": "Azota",
+    "description": "Nền tảng kiểm tra, làm đề thi trắc nghiệm và nộp bài tập trực tuyến",
+    "icon": "azota",
+    "color": "amber",
+    "order": 2
+  },
+  {
+    "id": "dai-cuong",
+    "name": "Tài liệu đại cương",
+    "description": "Giải tích, Đại số tuyến tính, Vật lý đại cương, Triết học & Pháp luật",
+    "icon": "graduation-cap",
+    "color": "blue",
+    "order": 3
+  },
+  {
+    "id": "chuyen-nganh",
+    "name": "Tài liệu chuyên ngành",
+    "description": "Tự động hóa, Điện - Điện tử, Cơ điện tử, Hệ thống nhúng & IoT",
+    "icon": "cpu",
+    "color": "purple",
+    "order": 4
+  },
+  {
+    "id": "giao-trinh",
+    "name": "Giáo trình chuẩn",
+    "description": "Sách giáo khoa, eBook chuyên khảo và tài liệu chuẩn từ các trường đại học",
+    "icon": "book-open",
+    "color": "emerald",
+    "order": 5
+  },
+  {
+    "id": "bai-giang",
+    "name": "Bài giảng & Slide",
+    "description": "Slide bài giảng chi tiết, video ghi hình và ghi chú môn học trên lớp",
+    "icon": "presentation",
+    "color": "indigo",
+    "order": 6
+  },
+  {
+    "id": "lap-trinh",
+    "name": "Tài liệu lập trình",
+    "description": "Cấu trúc dữ liệu, Thuật toán, Web Full-Stack, AI/Machine Learning & Python",
+    "icon": "code-2",
+    "color": "cyan",
+    "order": 7
+  },
+  {
+    "id": "cong-cu",
+    "name": "Công cụ học tập",
+    "description": "Phần mềm mô phỏng, tính toán ma trận, vẽ mạch, LaTeX và quản lý ghi chú",
+    "icon": "wrench",
+    "color": "rose",
+    "order": 8
+  },
+  {
+    "id": "hoc-truc-tuyen",
+    "name": "Website học trực tuyến",
+    "description": "Nền tảng MOOCs quốc tế, khóa học mở MIT OpenCourseWare, Coursera, edX",
+    "icon": "globe",
+    "color": "sky",
+    "order": 9
+  },
+  {
+    "id": "tham-khao",
+    "name": "Tài liệu tham khảo",
+    "description": "Bài báo khoa học IEEE, đồ án mẫu, chuẩn trích dẫn và tài liệu nghiên cứu",
+    "icon": "library",
+    "color": "violet",
+    "order": 10
+  }
+]

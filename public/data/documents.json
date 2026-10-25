@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kinh-te-chinh-tri-epu",
+    "title": "Kinh Tế Chính Trị EPU — Học, Học Nữa, Học Mãi",
+    "description": "Nền tảng ôn thi & luyện trắc nghiệm Kinh tế chính trị Mác - Lênin dành riêng cho sinh viên EPU: tổng quan kiến thức, ôn tập từng câu, luyện tập tùy chỉnh và thi thử mô phỏng.",
+    "url": "https://kinhtechinhtri1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "Kinh tế chính trị",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "graduation-cap",
+    "featured": true,
+    "isNew": true,
+    "order": 1,
+    "addedAt": "2026-10-25"
+  },
+  {
+    "id": "chu-nghia-xa-hoi-epu",
+    "title": "CHỦ NGHĨA XÃ HỘI EPU — Môn Chủ Nghĩa Xã Hội Khoa Học EPU",
+    "description": "Hệ thống ôn tập và luyện thi môn Chủ nghĩa xã hội khoa học dành cho sinh viên EPU: học thông minh, ôn thi hiệu quả, ngân hàng câu hỏi và thi thử trắc nghiệm mô phỏng.",
+    "url": "https://chunghiaxahoi1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "Chủ nghĩa xã hội",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "book-open",
+    "featured": true,
+    "isNew": true,
+    "order": 2,
+    "addedAt": "2026-10-25"
+  }
+]
