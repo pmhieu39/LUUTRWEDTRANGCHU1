@@ -66,5 +66,22 @@
     "isNew": true,
     "order": 4,
     "addedAt": "2026-10-26"
+  },
+  {
+    "id": "phap-luat-dai-cuong-epu",
+    "title": "PHÁP LUẬT ĐẠI CƯƠNG EPU — Môn Pháp Luật Đại Cương EPU",
+    "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Pháp luật đại cương dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
+    "url": "https://pldcepu1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "file-text",
+    "featured": true,
+    "isNew": true,
+    "order": 5,
+    "addedAt": "2026-10-27"
   }
 ]
