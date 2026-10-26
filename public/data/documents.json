@@ -7,7 +7,6 @@
     "category": "dai-cuong",
     "tags": [
       "đại cương",
-      "Kinh tế chính trị",
       "EPU",
       "Ôn thi"
     ],
@@ -25,7 +24,6 @@
     "category": "dai-cuong",
     "tags": [
       "đại cương",
-      "Chủ nghĩa xã hội",
       "EPU",
       "Ôn thi"
     ],
@@ -34,5 +32,22 @@
     "isNew": true,
     "order": 2,
     "addedAt": "2026-10-25"
+  },
+  {
+    "id": "triet-hoc-epu",
+    "title": "TRIẾT HỌC MÁC - LÊNIN EPU — Môn Triết Học EPU",
+    "description": "Nền tảng ôn tập và thi thử trắc nghiệm thông minh môn Triết học Mác - Lênin dành cho sinh viên EPU: ngân hàng 450 câu hỏi chuẩn 3 chương, flashcard ghi nhớ, luyện tập và thi thử mô phỏng.",
+    "url": "https://trietepu1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "library",
+    "featured": true,
+    "isNew": true,
+    "order": 3,
+    "addedAt": "2026-10-26"
   }
 ]
