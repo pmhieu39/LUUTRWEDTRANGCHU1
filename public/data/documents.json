@@ -49,5 +49,22 @@
     "isNew": true,
     "order": 3,
     "addedAt": "2026-10-26"
+  },
+  {
+    "id": "qldh-kn-epu",
+    "title": "QUẢN LÍ ĐIỀU HÀNH VÀ KHỞI NGHIỆP EPU — Môn QLĐH & KN EPU",
+    "description": "Hệ thống ôn tập và luyện thi môn Quản lí điều hành và khởi nghiệp dành cho sinh viên EPU: ngân hàng 146 câu hỏi đề cương, 8 chế độ học tập, flashcard và thi thử trắc nghiệm mô phỏng.",
+    "url": "https://qldh-knepu1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "award",
+    "featured": true,
+    "isNew": true,
+    "order": 4,
+    "addedAt": "2026-10-26"
   }
 ]
