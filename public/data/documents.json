@@ -13,6 +13,7 @@
     "icon": "graduation-cap",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 1,
     "addedAt": "2026-10-25"
   },
@@ -30,6 +31,7 @@
     "icon": "book-open",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 2,
     "addedAt": "2026-10-25"
   },
@@ -47,6 +49,7 @@
     "icon": "library",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 3,
     "addedAt": "2026-10-26"
   },
@@ -64,6 +67,7 @@
     "icon": "award",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 4,
     "addedAt": "2026-10-26"
   },
@@ -81,6 +85,7 @@
     "icon": "file-text",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 5,
     "addedAt": "2026-10-27"
   },
@@ -98,6 +103,7 @@
     "icon": "atom",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 6,
     "addedAt": "2026-10-27"
   },
@@ -115,6 +121,7 @@
     "icon": "shield-check",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 7,
     "addedAt": "2026-10-27"
   },
@@ -132,6 +139,7 @@
     "icon": "wrench",
     "featured": true,
     "isNew": true,
+    "active": true,
     "order": 8,
     "addedAt": "2026-10-27"
   }

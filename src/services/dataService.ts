@@ -134,6 +134,21 @@ export function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnin
       ? obj.tags.filter((t): t is string => typeof t === 'string' && t.trim().length > 0).map((t) => t.trim())
       : [];
 
+    let isActive = true;
+    if (obj.active === false || obj.isActive === false) {
+      isActive = false;
+    } else if (typeof obj.active === 'string') {
+      const s = obj.active.trim().toLowerCase();
+      if (s === 'false' || s === 'inactive' || s === 'khong' || s === 'không' || s === 'không hoạt động' || s === 'khong hoat dong' || s === 'off' || s === 'tắt' || s === 'tat') {
+        isActive = false;
+      }
+    } else if (typeof obj.status === 'string') {
+      const s = obj.status.trim().toLowerCase();
+      if (s === 'inactive' || s === 'khong' || s === 'không' || s === 'không hoạt động' || s === 'khong hoat dong' || s === 'off' || s === 'disabled') {
+        isActive = false;
+      }
+    }
+
     valid.push({
       id,
       title,
@@ -147,6 +162,7 @@ export function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnin
       icon: typeof obj.icon === 'string' && obj.icon.trim() ? obj.icon.trim() : 'book-open',
       featured: typeof obj.featured === 'boolean' ? obj.featured : false,
       isNew: typeof obj.isNew === 'boolean' ? obj.isNew : false,
+      active: isActive,
       order: typeof obj.order === 'number' && Number.isFinite(obj.order) ? obj.order : idx + 1,
       addedAt: typeof obj.addedAt === 'string' ? obj.addedAt.trim() : undefined,
     });

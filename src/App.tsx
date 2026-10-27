@@ -86,6 +86,8 @@ export interface DocumentItem {
   icon: string;
   featured: boolean;
   isNew?: boolean;
+  active?: boolean;
+  status?: 'active' | 'inactive';
   order: number;
   addedAt?: string;
 }
@@ -384,6 +386,21 @@ function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnings: str
       ? obj.tags.filter((t): t is string => typeof t === 'string' && t.trim().length > 0).map((t) => t.trim())
       : [];
 
+    let isActive = true;
+    if (obj.active === false || obj.isActive === false) {
+      isActive = false;
+    } else if (typeof obj.active === 'string') {
+      const s = obj.active.trim().toLowerCase();
+      if (s === 'false' || s === 'inactive' || s === 'khong' || s === 'không' || s === 'không hoạt động' || s === 'khong hoat dong' || s === 'off' || s === 'tắt' || s === 'tat') {
+        isActive = false;
+      }
+    } else if (typeof obj.status === 'string') {
+      const s = obj.status.trim().toLowerCase();
+      if (s === 'inactive' || s === 'khong' || s === 'không' || s === 'không hoạt động' || s === 'khong hoat dong' || s === 'off' || s === 'disabled') {
+        isActive = false;
+      }
+    }
+
     valid.push({
       id,
       title,
@@ -397,6 +414,7 @@ function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnings: str
       icon: typeof obj.icon === 'string' && obj.icon.trim() ? obj.icon.trim() : 'book-open',
       featured: typeof obj.featured === 'boolean' ? obj.featured : false,
       isNew: typeof obj.isNew === 'boolean' ? obj.isNew : false,
+      active: isActive,
       order: typeof obj.order === 'number' && Number.isFinite(obj.order) ? obj.order : idx + 1,
       addedAt: typeof obj.addedAt === 'string' ? obj.addedAt.trim() : undefined,
     });
@@ -627,6 +645,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState<SortOption>('order');
   const [onlyFeatured, setOnlyFeatured] = useState<boolean>(false);
   const [onlyNew, setOnlyNew] = useState<boolean>(false);
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
@@ -798,6 +817,8 @@ export default function App() {
       totalSources: uniqueDomains.size,
       totalFeatured: allDocuments.filter((d) => d.featured).length,
       totalFavorites: allDocuments.filter((d) => favoriteIds.includes(d.id)).length,
+      totalActive: allDocuments.filter((d) => d.active !== false).length,
+      totalInactive: allDocuments.filter((d) => d.active === false).length,
       popularTags: sortedTags,
     };
   }, [allDocuments, allCategories, favoriteIds]);
@@ -829,12 +850,15 @@ export default function App() {
       }
       if (onlyFeatured && !doc.featured) return false;
       if (onlyNew && !doc.isNew) return false;
+      if (statusFilter === 'active' && doc.active === false) return false;
+      if (statusFilter === 'inactive' && doc.active !== false) return false;
 
       if (normalizedQuery) {
         const catName = categoryMap.get(doc.category)?.name || doc.category;
         const domain = extractHostname(doc.url);
+        const statusText = doc.active !== false ? 'hoạt động hoat dong active online' : 'không hoạt động khong hoat dong inactive bảo trì tam ngung';
         const searchableText = normalizeVietnamese(
-          `${doc.title} ${doc.description} ${catName} ${doc.tags.join(' ')} ${domain}`
+          `${doc.title} ${doc.description} ${catName} ${doc.tags.join(' ')} ${domain} ${statusText}`
         );
         if (!searchableText.includes(normalizedQuery)) {
           return false;
@@ -872,6 +896,7 @@ export default function App() {
     selectedTag,
     onlyFeatured,
     onlyNew,
+    statusFilter,
     searchQuery,
     sortBy,
     categoryMap,
@@ -899,6 +924,10 @@ export default function App() {
       if (!isSafeHttpUrl(doc.url)) {
         addToast('URL không hợp lệ hoặc không an toàn, đã chặn truy cập!', 'warning');
         return;
+      }
+
+      if (doc.active === false) {
+        addToast('Lưu ý: Môn này đang ở trạng thái Không hoạt động!', 'warning');
       }
 
       const nowStr = new Date().toLocaleString('vi-VN', {
@@ -949,6 +978,7 @@ export default function App() {
     setSelectedTag('all');
     setOnlyFeatured(false);
     setOnlyNew(false);
+    setStatusFilter('all');
     setSortBy('order');
     if (activeTab !== 'library' && activeTab !== 'favorites') {
       setActiveTab('library');
@@ -1651,6 +1681,21 @@ export default function App() {
               inset 0 -1px 0 0 rgba(16, 108, 42, 0.25) !important;
           }
 
+          /* Nút Tinted Đỏ Hồng — Apple iOS Translucent Red/Rose (#FF3B30) */
+          .alg-btn-rose {
+            background: linear-gradient(
+              180deg,
+              rgba(255, 69, 58, 0.78) 0%,
+              rgba(235, 45, 45, 0.66) 100%
+            ) !important;
+            border: 1px solid rgba(255, 255, 255, 0.65) !important;
+            color: #ffffff !important;
+            box-shadow:
+              0 10px 24px -6px rgba(255, 59, 48, 0.32),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.68),
+              inset 0 -1px 0 0 rgba(138, 20, 20, 0.25) !important;
+          }
+
           /* Thanh trượt iOS Liquid Slider */
           .alg-slider {
             -webkit-appearance: none;
@@ -2153,6 +2198,45 @@ export default function App() {
 
                     <button
                       type="button"
+                      onClick={() => {
+                        setActiveTab('library');
+                        setStatusFilter((prev) => (prev === 'active' ? 'all' : 'active'));
+                        setOnlyFeatured(false);
+                        setOnlyNew(false);
+                      }}
+                      className={`glass-btn px-4 py-2 text-xs gap-1.5 ${
+                        statusFilter === 'active' ? 'alg-btn-green' : ''
+                      }`}
+                      title="Lọc chỉ tài liệu đang hoạt động"
+                    >
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                      </span>
+                      <span>Hoạt động ({realStats.totalActive})</span>
+                    </button>
+
+                    {realStats.totalInactive > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveTab('library');
+                          setStatusFilter((prev) => (prev === 'inactive' ? 'all' : 'inactive'));
+                          setOnlyFeatured(false);
+                          setOnlyNew(false);
+                        }}
+                        className={`glass-btn px-4 py-2 text-xs gap-1.5 ${
+                          statusFilter === 'inactive' ? 'alg-btn-rose' : ''
+                        }`}
+                        title="Lọc tài liệu tạm ngừng hoạt động"
+                      >
+                        <span className="inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+                        <span>Không hoạt động ({realStats.totalInactive})</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
                       onClick={() => setStudioModalOpen(true)}
                       className="glass-btn alg-btn-blue px-4 py-2 text-xs gap-1.5 font-bold shadow-sm"
                     >
@@ -2358,7 +2442,8 @@ export default function App() {
                       selectedTag !== 'all' ||
                       searchQuery.trim() !== '' ||
                       onlyFeatured ||
-                      onlyNew) && (
+                      onlyNew ||
+                      statusFilter !== 'all') && (
                       <button
                         type="button"
                         onClick={resetFilters}
@@ -2562,10 +2647,14 @@ export default function App() {
                         onMouseMove={handleCardPointerMove}
                         onMouseLeave={handleCardPointerLeave}
                         style={{ animationDelay: `${Math.min(idx * 35, 240)}ms` }}
-                        className={`group alg-surface alg-card liquidgl-card-lens ${doc.featured ? "liquidgl-featured-lens ring-2 ring-[#007AFF]/60" : ""} p-6 flex flex-col justify-between`}
+                        className={`group alg-surface alg-card liquidgl-card-lens ${
+                          doc.featured ? "liquidgl-featured-lens ring-2 ring-[#007AFF]/60" : ""
+                        } ${
+                          doc.active === false ? "opacity-85 hover:opacity-100 ring-1 ring-rose-500/30" : ""
+                        } p-6 flex flex-col justify-between`}
                       >
                         <div>
-                          {/* Hàng đầu: Icon thấu kính + Nhãn Ghim / Mới + Nút Yêu thích */}
+                          {/* Hàng đầu: Icon thấu kính + Nhãn Trạng thái + Nhãn Ghim / Mới + Nút Yêu thích */}
                           <div className="flex items-start justify-between gap-3 mb-4">
                             <div
                               className={`w-13 h-13 p-3 rounded-2xl bg-gradient-to-br ${colorStyle.iconBox} border flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform duration-300 backdrop-blur-md`}
@@ -2574,6 +2663,28 @@ export default function App() {
                             </div>
 
                             <div className="flex flex-wrap items-center justify-end gap-1.5">
+                              {/* Trạng thái Hoạt động / Không hoạt động */}
+                              {doc.active !== false ? (
+                                <span
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 border border-emerald-500/40 backdrop-blur-md shadow-sm"
+                                  title="Trạng thái: Đang hoạt động"
+                                >
+                                  <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                  </span>
+                                  Hoạt động
+                                </span>
+                              ) : (
+                                <span
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-950 dark:text-rose-200 border border-rose-500/40 backdrop-blur-md shadow-sm"
+                                  title="Trạng thái: Không hoạt động / Đang bảo trì"
+                                >
+                                  <span className="inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+                                  Không hoạt động
+                                </span>
+                              )}
+
                               {doc.featured && (
                                 <span
                                   className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-[#FF8D28]/25 text-amber-950 dark:text-amber-200 border border-white/75 backdrop-blur-md"
@@ -2658,9 +2769,11 @@ export default function App() {
                                 e.stopPropagation();
                                 handleOpenDocument(doc);
                               }}
-                              className="glass-btn alg-btn-blue gap-1.5 px-4 py-2 text-xs"
+                              className={`glass-btn gap-1.5 px-4 py-2 text-xs ${
+                                doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
+                              }`}
                             >
-                              <span>Mở tài liệu</span>
+                              <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
                               <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           </div>
@@ -2685,7 +2798,11 @@ export default function App() {
                         onMouseMove={handleCardPointerMove}
                         onMouseLeave={handleCardPointerLeave}
                         style={{ animationDelay: `${Math.min(idx * 30, 210)}ms` }}
-                        className={`group alg-surface alg-card liquidgl-card-lens ${doc.featured ? "liquidgl-featured-lens ring-2 ring-[#007AFF]/60" : ""} p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
+                        className={`group alg-surface alg-card liquidgl-card-lens ${
+                          doc.featured ? "liquidgl-featured-lens ring-2 ring-[#007AFF]/60" : ""
+                        } ${
+                          doc.active === false ? "opacity-85 hover:opacity-100 ring-1 ring-rose-500/30" : ""
+                        } p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
                       >
                         <div className="flex items-start gap-4">
                           <div
@@ -2704,6 +2821,21 @@ export default function App() {
                                 <Globe className="w-3 h-3 text-[#0066CC] dark:text-cyan-300" />
                                 {domain}
                               </span>
+                              {/* Trạng thái Hoạt động / Không hoạt động */}
+                              {doc.active !== false ? (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 border border-emerald-500/40">
+                                  <span className="relative flex h-1.5 w-1.5">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                                  </span>
+                                  Hoạt động
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-950 dark:text-rose-200 border border-rose-500/40">
+                                  <span className="inline-flex rounded-full h-1.5 w-1.5 bg-rose-500"></span>
+                                  Không hoạt động
+                                </span>
+                              )}
                               {doc.featured && (
                                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF8D28]/25 text-amber-950 dark:text-amber-200 border border-white/70">
                                   📌 Ghim
@@ -2742,9 +2874,11 @@ export default function App() {
                               e.stopPropagation();
                               handleOpenDocument(doc);
                             }}
-                            className="glass-btn alg-btn-blue gap-1.5 px-4 py-2.5 text-xs"
+                            className={`glass-btn gap-1.5 px-4 py-2.5 text-xs ${
+                              doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
+                            }`}
                           >
-                            <span>Mở tài liệu</span>
+                            <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         </div>
@@ -3289,8 +3423,12 @@ export default function App() {
                           </div>
                           <div className="min-w-0">
                             <div className="text-xs sm:text-sm font-extrabold truncate">{doc.title}</div>
-                            <div className="text-[11px] font-semibold opacity-75 truncate">
-                              {cat ? cat.name : doc.category} • {extractHostname(doc.url)}
+                            <div className="text-[11px] font-semibold opacity-75 truncate flex items-center gap-1.5">
+                              <span>{cat ? cat.name : doc.category} • {extractHostname(doc.url)}</span>
+                              <span>•</span>
+                              <span className={doc.active !== false ? 'text-emerald-700 dark:text-emerald-300 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>
+                                {doc.active !== false ? '● Hoạt động' : '● Không hoạt động'}
+                              </span>
                             </div>
                           </div>
                         </div>

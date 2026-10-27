@@ -17,6 +17,8 @@ export interface DocumentItem {
   icon: string;
   featured: boolean;
   isNew?: boolean;
+  active?: boolean;
+  status?: 'active' | 'inactive';
   order: number;
   addedAt?: string;
 }
