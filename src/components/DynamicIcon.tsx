@@ -21,6 +21,7 @@ import {
   Award,
   Bookmark,
   FileText,
+  ShieldCheck,
 } from 'lucide-react';
 import { BRAND_ICONS } from '../data/brandIcons';
 
@@ -46,6 +47,7 @@ const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
   'award': Award,
   'bookmark': Bookmark,
   'file-text': FileText,
+  'shield-check': ShieldCheck,
 };
 
 interface DynamicIconProps {

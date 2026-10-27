@@ -100,5 +100,39 @@
     "isNew": true,
     "order": 6,
     "addedAt": "2026-10-27"
+  },
+  {
+    "id": "ky-thuat-an-toan-epu",
+    "title": "KỸ THUẬT AN TOÀN EPU — Môn Kỹ Thuật An Toàn EPU",
+    "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Kỹ thuật an toàn dành cho sinh viên EPU: ngân hàng 276 câu hỏi chuẩn hóa từ 37 trang PDF gốc, công thức KaTeX, giải bài tập AI và thi thử trực tuyến.",
+    "url": "https://kythuatantoan1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "shield-check",
+    "featured": true,
+    "isNew": true,
+    "order": 7,
+    "addedAt": "2026-10-27"
+  },
+  {
+    "id": "co-ky-thuat-epu",
+    "title": "CƠ KỸ THUẬT EPU — Môn Cơ Kỹ Thuật EPU (8206001)",
+    "description": "Nền tảng học tập và ôn thi môn Cơ kỹ thuật dành cho sinh viên EPU: ngân hàng 277 câu hỏi có 100% lời giải chi tiết, công thức KaTeX sắc nét, flashcard và thi thử trắc nghiệm mô phỏng.",
+    "url": "https://cokythuatepu1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "wrench",
+    "featured": true,
+    "isNew": true,
+    "order": 8,
+    "addedAt": "2026-10-27"
   }
 ]
