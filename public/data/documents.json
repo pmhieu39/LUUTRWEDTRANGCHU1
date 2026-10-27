@@ -83,5 +83,22 @@
     "isNew": true,
     "order": 5,
     "addedAt": "2026-10-27"
+  },
+  {
+    "id": "vat-ly-dai-cuong-epu",
+    "title": "VẬT LÝ ĐẠI CƯƠNG EPU — Môn Vật Lý Đại Cương EPU",
+    "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Vật lý đại cương dành cho sinh viên EPU: ngân hàng 362 câu gốc chuẩn 10 chương, công thức KaTeX sắc nét, luyện thi thông minh và thi thử trực tuyến.",
+    "url": "https://vatlyepu1.mh39.workers.dev/",
+    "category": "dai-cuong",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "atom",
+    "featured": true,
+    "isNew": true,
+    "order": 6,
+    "addedAt": "2026-10-27"
   }
 ]
