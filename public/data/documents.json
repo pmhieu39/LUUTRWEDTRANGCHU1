@@ -164,5 +164,27 @@
     "active": true,
     "order": 9,
     "addedAt": "2026-10-28"
+  },
+  {
+    "id": "50-de-thi-toan-cao-cap-1-epu",
+    "title": "50 ĐỀ THI TOÁN CAO CẤP 1 EPU — Bộ Môn Toán Khoa KHTN",
+    "description": "Tập hợp 50 đề thi kiểm tra điều kiện môn Toán cao cấp 1 Đại học Điện Lực (60 phút/đề) gồm đầy đủ dạng bài: Ma trận, Định thức, Dạng toàn phương, Ánh xạ tuyến tính, Hệ phương trình Gauss, Số phức và Ứng dụng kinh tế.",
+    "url": "/documents/50-de-thi-toan-cao-cap-1.pdf",
+    "category": "de-thi",
+    "tags": [
+      "PDF",
+      "đại cương",
+      "EPU",
+      "Đề thi"
+    ],
+    "icon": "calculator",
+    "format": "pdf",
+    "fileSize": "513 KB",
+    "pages": 50,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 10,
+    "addedAt": "2026-10-28"
   }
 ]
