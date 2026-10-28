@@ -4,7 +4,7 @@
     "title": "Kinh Tế Chính Trị EPU — Học, Học Nữa, Học Mãi",
     "description": "Nền tảng ôn thi & luyện trắc nghiệm Kinh tế chính trị Mác - Lênin dành riêng cho sinh viên EPU: tổng quan kiến thức, ôn tập từng câu, luyện tập tùy chỉnh và thi thử mô phỏng.",
     "url": "https://kinhtechinhtri1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -22,7 +22,7 @@
     "title": "CHỦ NGHĨA XÃ HỘI EPU — Môn Chủ Nghĩa Xã Hội Khoa Học EPU",
     "description": "Hệ thống ôn tập và luyện thi môn Chủ nghĩa xã hội khoa học dành cho sinh viên EPU: học thông minh, ôn thi hiệu quả, ngân hàng câu hỏi và thi thử trắc nghiệm mô phỏng.",
     "url": "https://chunghiaxahoi1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -40,7 +40,7 @@
     "title": "TRIẾT HỌC MÁC - LÊNIN EPU — Môn Triết Học EPU",
     "description": "Nền tảng ôn tập và thi thử trắc nghiệm thông minh môn Triết học Mác - Lênin dành cho sinh viên EPU: ngân hàng 450 câu hỏi chuẩn 3 chương, flashcard ghi nhớ, luyện tập và thi thử mô phỏng.",
     "url": "https://trietepu1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -58,7 +58,7 @@
     "title": "QUẢN LÍ ĐIỀU HÀNH VÀ KHỞI NGHIỆP EPU — Môn QLĐH & KN EPU",
     "description": "Hệ thống ôn tập và luyện thi môn Quản lí điều hành và khởi nghiệp dành cho sinh viên EPU: ngân hàng 146 câu hỏi đề cương, 8 chế độ học tập, flashcard và thi thử trắc nghiệm mô phỏng.",
     "url": "https://qldh-knepu1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -76,7 +76,7 @@
     "title": "PHÁP LUẬT ĐẠI CƯƠNG EPU — Môn Pháp Luật Đại Cương EPU",
     "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Pháp luật đại cương dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
     "url": "https://pldcepu1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -94,7 +94,7 @@
     "title": "VẬT LÝ ĐẠI CƯƠNG EPU — Môn Vật Lý Đại Cương EPU",
     "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Vật lý đại cương dành cho sinh viên EPU: ngân hàng 362 câu gốc chuẩn 10 chương, công thức KaTeX sắc nét, luyện thi thông minh và thi thử trực tuyến.",
     "url": "https://vatlyepu1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -112,7 +112,7 @@
     "title": "KỸ THUẬT AN TOÀN EPU — Môn Kỹ Thuật An Toàn EPU",
     "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Kỹ thuật an toàn dành cho sinh viên EPU: ngân hàng 276 câu hỏi chuẩn hóa từ 37 trang PDF gốc, công thức KaTeX, giải bài tập AI và thi thử trực tuyến.",
     "url": "https://kythuatantoan1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -130,7 +130,7 @@
     "title": "CƠ KỸ THUẬT EPU — Môn Cơ Kỹ Thuật EPU (8206001)",
     "description": "Nền tảng học tập và ôn thi môn Cơ kỹ thuật dành cho sinh viên EPU: ngân hàng 277 câu hỏi có 100% lời giải chi tiết, công thức KaTeX sắc nét, flashcard và thi thử trắc nghiệm mô phỏng.",
     "url": "https://cokythuatepu1.mh39.workers.dev/",
-    "category": "dai-cuong",
+    "category": "de-thi",
     "tags": [
       "đại cương",
       "EPU",
@@ -144,33 +144,11 @@
     "addedAt": "2026-10-27"
   },
   {
-    "id": "toan-cao-cap-1-epu",
-    "title": "BÀI TẬP TOÁN CAO CẤP 1 EPU (2023) — Sưu tầm đề thi & Bài tập có đáp án",
-    "description": "Tài liệu học tập lưu hành nội bộ trường Đại học Điện Lực: 14 trang bài tập chuẩn Số phức, Ma trận & Định thức, Hệ phương trình tuyến tính, Không gian véc tơ, Ánh xạ tuyến tính, Dạng toàn phương và Bài tập ứng dụng.",
-    "url": "https://trangchutl.pages.dev/documents/toan-cao-cap-1.pdf",
-    "category": "dai-cuong",
-    "tags": [
-      "đại cương",
-      "EPU",
-      "Ôn thi",
-      "PDF"
-    ],
-    "icon": "calculator",
-    "format": "pdf",
-    "fileSize": "563 KB",
-    "pages": 14,
-    "featured": true,
-    "isNew": true,
-    "active": true,
-    "order": 9,
-    "addedAt": "2026-10-28"
-  },
-  {
     "id": "dap-an-toan-1-epu",
     "title": "ĐÁP ÁN VÀ ĐỀ CƯƠNG TOÁN CAO CẤP 1 EPU",
     "description": "File PDF đáp án và hướng dẫn giải bài tập Toán cao cấp 1 Đại học Điện Lực. Hỗ trợ xem trực tiếp trên Chrome hoặc nhúng iframe mượt mà.",
     "url": "/documents/dap-an.pdf",
-    "category": "de-thi",
+    "category": "dai-cuong",
     "tags": [
       "đại cương",
       "Đáp án",
@@ -184,49 +162,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 10,
-    "addedAt": "2026-10-28"
-  },
-  {
-    "id": "de-cuong-hoa-2023-epu",
-    "title": "ĐỀ CƯƠNG ÔN TẬP MÔN HÓA 2023 EPU",
-    "description": "Đề cương ôn tập chi tiết môn Hóa học đại cương dành riêng cho sinh viên Đại học Điện Lực.",
-    "url": "/documents/de-cuong-hoa-2023.pdf",
-    "category": "dai-cuong",
-    "tags": [
-      "đại cương",
-      "Đề cương",
-      "EPU",
-      "PDF"
-    ],
-    "icon": "flask-conical",
-    "format": "pdf",
-    "fileSize": "371 KB",
-    "featured": false,
-    "isNew": true,
-    "active": true,
-    "order": 11,
-    "addedAt": "2026-10-28"
-  },
-  {
-    "id": "ngan-hang-cau-hoi-triet-hoc-450-cau-epu",
-    "title": "NGÂN HÀNG 450 CÂU HỎI TRẮC NGHIỆM TRIẾT HỌC MÁC - LÊNIN EPU",
-    "description": "Ngân hàng 450 câu hỏi trắc nghiệm ôn tập và luyện thi môn Triết học Mác - Lênin trường Đại học Điện Lực.",
-    "url": "/documents/ngan-hang-cau-hoi-triet-hoc-450-cau.pdf",
-    "category": "dai-cuong",
-    "tags": [
-      "đại cương",
-      "Trắc nghiệm",
-      "EPU",
-      "PDF"
-    ],
-    "icon": "library",
-    "format": "pdf",
-    "fileSize": "177 KB",
-    "featured": false,
-    "isNew": true,
-    "active": true,
-    "order": 12,
+    "order": 9,
     "addedAt": "2026-10-28"
   }
 ]
