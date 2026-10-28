@@ -17,8 +17,8 @@
   },
   {
     "id": "dai-cuong",
-    "name": "Tài liệu đại cương",
-    "description": "Giải tích, Đại số tuyến tính, Vật lý đại cương, Triết học & Pháp luật",
+    "name": "Tài liệu & Đề cương",
+    "description": "Đề cương ôn tập, bộ đề thi Toán cao cấp 1 & 2, tài liệu PDF chuẩn EPU",
     "icon": "graduation-cap",
     "color": "blue",
     "order": 3
