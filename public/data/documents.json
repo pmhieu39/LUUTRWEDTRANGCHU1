@@ -186,5 +186,27 @@
     "active": true,
     "order": 10,
     "addedAt": "2026-10-28"
+  },
+  {
+    "id": "bai-tap-toan-cao-cap-2-epu",
+    "title": "BÀI TẬP TOÁN CAO CẤP 2 EPU (9/2023) — Sưu tầm đề thi & Bài tập",
+    "description": "Tài liệu học tập lưu hành nội bộ trường Đại học Điện Lực (10 trang) bao gồm 5 chương: Vi tích phân hàm một biến, Chuỗi số, Hàm số nhiều biến số, Tích phân bội & tích phân đường, Phương trình vi phân và Bài tập ứng dụng thực tế.",
+    "url": "/documents/bai-tap-toan-cao-cap-2.pdf",
+    "category": "de-thi",
+    "tags": [
+      "PDF",
+      "đại cương",
+      "EPU",
+      "Bài tập"
+    ],
+    "icon": "calculator",
+    "format": "pdf",
+    "fileSize": "445 KB",
+    "pages": 10,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 11,
+    "addedAt": "2026-10-28"
   }
 ]
