@@ -147,16 +147,15 @@
     "id": "toan-cao-cap-1-epu",
     "title": "BÀI TẬP TOÁN CAO CẤP 1 EPU (2023) — Sưu tầm đề thi & Bài tập có đáp án",
     "description": "Tài liệu học tập lưu hành nội bộ trường Đại học Điện Lực: 14 trang bài tập chuẩn Số phức, Ma trận & Định thức, Hệ phương trình tuyến tính, Không gian véc tơ, Ánh xạ tuyến tính, Dạng toàn phương và Bài tập ứng dụng.",
-    "url": "/documents/toan-cao-cap-1.pdf",
+    "url": "https://trangchutl.pages.dev/documents/toan-cao-cap-1.pdf",
     "category": "dai-cuong",
     "tags": [
-      "Toán 1",
-      "Toán cao cấp",
+      "đại cương",
       "EPU",
-      "Bài tập",
+      "Ôn thi",
       "PDF"
     ],
-    "icon": "file-text",
+    "icon": "calculator",
     "format": "pdf",
     "fileSize": "563 KB",
     "pages": 14,
@@ -173,9 +172,8 @@
     "url": "/documents/dap-an.pdf",
     "category": "de-thi",
     "tags": [
+      "đại cương",
       "Đáp án",
-      "Đề thi",
-      "Toán 1",
       "EPU",
       "PDF"
     ],
@@ -196,7 +194,7 @@
     "url": "/documents/de-cuong-hoa-2023.pdf",
     "category": "dai-cuong",
     "tags": [
-      "Hóa",
+      "đại cương",
       "Đề cương",
       "EPU",
       "PDF"
@@ -217,9 +215,8 @@
     "url": "/documents/ngan-hang-cau-hoi-triet-hoc-450-cau.pdf",
     "category": "dai-cuong",
     "tags": [
-      "Triết học",
+      "đại cương",
       "Trắc nghiệm",
-      "450 câu",
       "EPU",
       "PDF"
     ],
