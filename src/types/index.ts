@@ -21,6 +21,9 @@ export interface DocumentItem {
   status?: 'active' | 'inactive';
   order: number;
   addedAt?: string;
+  format?: 'pdf' | 'web' | 'doc' | string;
+  fileSize?: string;
+  pages?: number;
 }
 
 export interface HistoryEntry {

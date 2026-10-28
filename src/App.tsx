@@ -52,8 +52,17 @@ import {
   Sliders,
   Palette,
   Lock,
+  Eye,
+  Copy,
 } from 'lucide-react';
 import { LiquidGlassSettingsModal } from './components/LiquidGlassSettingsModal';
+import { PdfViewerModal } from './components/PdfViewerModal';
+import {
+  resolveDocumentUrl,
+  getPublicShareUrl,
+  isPdfDocument,
+  copyToClipboard,
+} from './services/dataService';
 import {
   type LiquidGlassStudioSettings,
   DEFAULT_STUDIO_SETTINGS,
@@ -90,6 +99,9 @@ export interface DocumentItem {
   status?: 'active' | 'inactive';
   order: number;
   addedAt?: string;
+  format?: 'pdf' | 'web' | 'doc' | string;
+  fileSize?: string;
+  pages?: number;
 }
 
 export interface HistoryEntry {
@@ -278,8 +290,13 @@ const LIQUID_WALLPAPER_URL = "data:image/webp;base64,UklGRiYkAQBXRUJQVlA4IBokAQB
 
 function isSafeHttpUrl(rawUrl: unknown): boolean {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return false;
+  const trimmed = rawUrl.trim();
+  // Chấp nhận các đường dẫn tương đối an toàn trong dự án (ví dụ: /documents/toan-cao-cap-1.pdf)
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return true;
+  }
   try {
-    const parsed = new URL(rawUrl.trim());
+    const parsed = new URL(trimmed);
     return parsed.protocol === 'http:' || parsed.protocol === 'https:';
   } catch {
     return false;
@@ -287,8 +304,16 @@ function isSafeHttpUrl(rawUrl: unknown): boolean {
 }
 
 function extractHostname(rawUrl: string): string {
+  if (!rawUrl) return 'nguồn-học-tập';
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('/documents/') || trimmed.toLowerCase().endsWith('.pdf')) {
+    return 'Tài liệu PDF EPU';
+  }
+  if (trimmed.startsWith('/')) {
+    return typeof window !== 'undefined' ? window.location.hostname : 'trangchutl.pages.dev';
+  }
   try {
-    const parsed = new URL(rawUrl);
+    const parsed = new URL(trimmed);
     return parsed.hostname.replace(/^www\./i, '');
   } catch {
     return 'nguồn-học-tập';
@@ -401,6 +426,16 @@ function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnings: str
       }
     }
 
+    const format =
+      typeof obj.format === 'string'
+        ? (obj.format.trim().toLowerCase() as string)
+        : url.toLowerCase().split('?')[0].endsWith('.pdf')
+        ? 'pdf'
+        : undefined;
+
+    const fileSize = typeof obj.fileSize === 'string' ? obj.fileSize.trim() : undefined;
+    const pages = typeof obj.pages === 'number' && Number.isFinite(obj.pages) ? obj.pages : undefined;
+
     valid.push({
       id,
       title,
@@ -411,12 +446,15 @@ function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnings: str
       url,
       category: typeof obj.category === 'string' && obj.category.trim() ? obj.category.trim() : 'chua-phan-loai',
       tags,
-      icon: typeof obj.icon === 'string' && obj.icon.trim() ? obj.icon.trim() : 'book-open',
+      icon: typeof obj.icon === 'string' && obj.icon.trim() ? obj.icon.trim() : (format === 'pdf' ? 'file-text' : 'book-open'),
       featured: typeof obj.featured === 'boolean' ? obj.featured : false,
       isNew: typeof obj.isNew === 'boolean' ? obj.isNew : false,
       active: isActive,
       order: typeof obj.order === 'number' && Number.isFinite(obj.order) ? obj.order : idx + 1,
       addedAt: typeof obj.addedAt === 'string' ? obj.addedAt.trim() : undefined,
+      format,
+      fileSize,
+      pages,
     });
   });
 
@@ -650,6 +688,7 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
+  const [previewPdfDoc, setPreviewPdfDoc] = useState<DocumentItem | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -919,17 +958,9 @@ export default function App() {
     [addToast, setFavoriteIds]
   );
 
-  const handleOpenDocument = useCallback(
+  // --- Ghi nhận lịch sử khi mở tài liệu ---
+  const recordDocumentVisit = useCallback(
     (doc: DocumentItem) => {
-      if (!isSafeHttpUrl(doc.url)) {
-        addToast('URL không hợp lệ hoặc không an toàn, đã chặn truy cập!', 'warning');
-        return;
-      }
-
-      if (doc.active === false) {
-        addToast('Lưu ý: Môn này đang ở trạng thái Không hoạt động!', 'warning');
-      }
-
       const nowStr = new Date().toLocaleString('vi-VN', {
         hour: '2-digit',
         minute: '2-digit',
@@ -950,10 +981,58 @@ export default function App() {
           ...filtered,
         ].slice(0, 20);
       });
-
-      window.open(doc.url, '_blank', 'noopener,noreferrer');
     },
-    [addToast, setHistoryList]
+    [setHistoryList]
+  );
+
+  // --- Mở xem trực tiếp PDF bằng iframe modal nội bộ ---
+  const handlePreviewPdf = useCallback(
+    (doc: DocumentItem) => {
+      recordDocumentVisit(doc);
+      setPreviewPdfDoc(doc);
+    },
+    [recordDocumentVisit]
+  );
+
+  // --- Sao chép đường dẫn chia sẻ công khai (sử dụng domain thật đã deploy) ---
+  const handleCopyDocumentLink = useCallback(
+    async (doc: DocumentItem) => {
+      const shareUrl = getPublicShareUrl(doc.url);
+      const success = await copyToClipboard(shareUrl);
+      if (success) {
+        addToast(
+          `Đã sao chép liên kết ${isPdfDocument(doc) ? 'PDF' : 'tài liệu'} công khai!`,
+          'success'
+        );
+      } else {
+        addToast('Không thể sao chép liên kết vào bộ nhớ tạm.', 'warning');
+      }
+    },
+    [addToast]
+  );
+
+  const handleOpenDocument = useCallback(
+    (doc: DocumentItem) => {
+      if (isPdfDocument(doc)) {
+        handlePreviewPdf(doc);
+        return;
+      }
+
+      if (!isSafeHttpUrl(doc.url)) {
+        addToast('URL không hợp lệ hoặc không an toàn, đã chặn truy cập!', 'warning');
+        return;
+      }
+
+      if (doc.active === false) {
+        addToast('Lưu ý: Môn này đang ở trạng thái Không hoạt động!', 'warning');
+      }
+
+      recordDocumentVisit(doc);
+
+      const targetUrl = resolveDocumentUrl(doc.url);
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    },
+    [addToast, handlePreviewPdf, recordDocumentVisit]
   );
 
   // --- Hiệu ứng phản chiếu ánh sáng động theo hướng con trỏ trên từng Card (Apple Specular Glint) ---
@@ -2700,6 +2779,15 @@ export default function App() {
                                   Mới
                                 </span>
                               )}
+                              {isPdfDocument(doc) && (
+                                <span
+                                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black bg-rose-500/25 text-rose-700 dark:text-rose-200 border border-rose-400/50 backdrop-blur-md shadow-sm"
+                                  title="Tài liệu định dạng PDF"
+                                >
+                                  <FileText className="w-3 h-3 text-rose-500 dark:text-rose-300" />
+                                  PDF
+                                </span>
+                              )}
                               <button
                                 type="button"
                                 onClick={(e) => toggleFavorite(doc, e)}
@@ -2756,27 +2844,100 @@ export default function App() {
                             </div>
                           )}
 
-                          {/* Nút "Mở tài liệu" kiểu Tinted Liquid Button */}
-                          <div className="flex items-center justify-between pt-1">
-                            <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
-                              ID: <code className="font-mono font-bold">{doc.id}</code>
-                            </span>
-                            <a
-                              href={doc.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenDocument(doc);
-                              }}
-                              className={`glass-btn gap-1.5 px-4 py-2 text-xs ${
-                                doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
-                              }`}
-                            >
-                              <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          </div>
+                          {/* Cụm nút thao tác (Phân loại PDF hoặc Web thông thường) */}
+                          {isPdfDocument(doc) ? (
+                            <div className="space-y-2 pt-1">
+                              <div className="flex items-center justify-between text-[11px] font-bold">
+                                <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-mono">
+                                  <FileText className="w-3 h-3" />
+                                  PDF {doc.fileSize ? `• ${doc.fileSize}` : ''} {doc.pages ? `• ${doc.pages} trang` : ''}
+                                </span>
+                                <span className="text-slate-700 dark:text-slate-300">
+                                  ID: <code className="font-mono">{doc.id}</code>
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1.5 pt-0.5">
+                                {/* Nút 1: Xem PDF (Mở modal Iframe bên trong website) */}
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handlePreviewPdf(doc);
+                                  }}
+                                  className="flex-1 glass-btn alg-btn-blue px-3 py-2 text-xs font-bold gap-1.5 justify-center shadow-md hover:scale-[1.02] active:scale-[0.98] transition"
+                                  title="Xem PDF trực tiếp bằng trình đọc nội bộ website"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>Xem PDF</span>
+                                </button>
+
+                                {/* Nút 2: Mở trên tab mới Chrome */}
+                                <a
+                                  href={resolveDocumentUrl(doc.url)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    recordDocumentVisit(doc);
+                                  }}
+                                  className="glass-btn px-2.5 py-2 text-xs font-bold gap-1 text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                                  title="Mở file PDF trên tab mới của Chrome"
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                  <span className="hidden sm:inline">Mở tab mới</span>
+                                </a>
+
+                                {/* Nút 3: Sao chép liên kết */}
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleCopyDocumentLink(doc);
+                                  }}
+                                  className="glass-btn p-2 text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                                  title="Sao chép đường link PDF công khai (sử dụng domain thật đã deploy)"
+                                  aria-label="Sao chép link PDF"
+                                >
+                                  <Copy className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="flex items-center justify-between pt-1">
+                              <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
+                                ID: <code className="font-mono font-bold">{doc.id}</code>
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleCopyDocumentLink(doc);
+                                  }}
+                                  className="glass-btn p-2 text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                                  title="Sao chép liên kết tài liệu"
+                                  aria-label="Sao chép link"
+                                >
+                                  <Copy className="w-3.5 h-3.5" />
+                                </button>
+                                <a
+                                  href={doc.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleOpenDocument(doc);
+                                  }}
+                                  className={`glass-btn gap-1.5 px-4 py-2 text-xs ${
+                                    doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
+                                  }`}
+                                >
+                                  <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                              </div>
+                            </div>
+                          )}
                         </div>
                       </article>
                     );
@@ -2846,6 +3007,12 @@ export default function App() {
                                   ✨ Mới
                                 </span>
                               )}
+                              {isPdfDocument(doc) && (
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500/25 text-rose-700 dark:text-rose-200 border border-rose-400/50 flex items-center gap-1">
+                                  <FileText className="w-3 h-3 text-rose-500 dark:text-rose-300" />
+                                  PDF {doc.fileSize ? `• ${doc.fileSize}` : ''}
+                                </span>
+                              )}
                             </div>
 
                             <h3 className="text-base font-extrabold text-slate-950 dark:text-white group-hover:text-[#0066CC] dark:group-hover:text-cyan-300 transition">
@@ -2857,31 +3024,102 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                          <button
-                            type="button"
-                            onClick={(e) => toggleFavorite(doc, e)}
-                            className={`glass-btn p-2.5 ${isFav ? 'alg-btn-orange' : ''}`}
-                            aria-label="Yêu thích"
-                          >
-                            <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
-                          </button>
-                          <a
-                            href={doc.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleOpenDocument(doc);
-                            }}
-                            className={`glass-btn gap-1.5 px-4 py-2.5 text-xs ${
-                              doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
-                            }`}
-                          >
-                            <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
+                        {/* Cụm nút thao tác cho chế độ Danh sách */}
+                        {isPdfDocument(doc) ? (
+                          <div className="flex items-center gap-1.5 sm:gap-2 self-end sm:self-center shrink-0">
+                            <button
+                              type="button"
+                              onClick={(e) => toggleFavorite(doc, e)}
+                              className={`glass-btn p-2.5 ${isFav ? 'alg-btn-orange' : ''}`}
+                              title={isFav ? 'Bỏ yêu thích' : 'Lưu vào yêu thích'}
+                              aria-label="Yêu thích"
+                            >
+                              <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
+                            </button>
+
+                            {/* Nút Xem PDF */}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handlePreviewPdf(doc);
+                              }}
+                              className="glass-btn alg-btn-blue gap-1.5 px-3.5 py-2 text-xs font-bold shadow-md hover:scale-105 transition"
+                              title="Xem PDF trực tiếp trong website"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Xem PDF</span>
+                            </button>
+
+                            {/* Nút Mở tab mới Chrome */}
+                            <a
+                              href={resolveDocumentUrl(doc.url)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                recordDocumentVisit(doc);
+                              }}
+                              className="glass-btn gap-1.5 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                              title="Mở PDF trên tab mới của Chrome"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span className="hidden md:inline">Mở tab mới</span>
+                            </a>
+
+                            {/* Nút Sao chép liên kết */}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleCopyDocumentLink(doc);
+                              }}
+                              className="glass-btn p-2 text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                              title="Sao chép liên kết PDF công khai"
+                              aria-label="Sao chép link PDF"
+                            >
+                              <Copy className="w-4 h-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                            <button
+                              type="button"
+                              onClick={(e) => toggleFavorite(doc, e)}
+                              className={`glass-btn p-2.5 ${isFav ? 'alg-btn-orange' : ''}`}
+                              aria-label="Yêu thích"
+                            >
+                              <Heart className={`w-4 h-4 ${isFav ? 'fill-current' : ''}`} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleCopyDocumentLink(doc);
+                              }}
+                              className="glass-btn p-2 text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                              title="Sao chép liên kết"
+                              aria-label="Sao chép link"
+                            >
+                              <Copy className="w-4 h-4" />
+                            </button>
+                            <a
+                              href={doc.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleOpenDocument(doc);
+                              }}
+                              className={`glass-btn gap-1.5 px-4 py-2.5 text-xs ${
+                                doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
+                              }`}
+                            >
+                              <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          </div>
+                        )}
                       </article>
                     );
                   })}
@@ -2942,6 +3180,8 @@ export default function App() {
                   <div className="divide-y divide-white/50 dark:divide-white/10 mt-4">
                     {historyList.map((item) => {
                       const cat = categoryMap.get(item.category);
+                      const isPdf = isPdfDocument(item);
+                      const fullUrl = resolveDocumentUrl(item.url);
                       return (
                         <div
                           key={`${item.id}-${item.visitedAt}`}
@@ -2952,23 +3192,51 @@ export default function App() {
                               <span className="text-xs font-bold px-3 py-0.5 rounded-full bg-white/60 dark:bg-white/15">
                                 {cat ? cat.name : item.category}
                               </span>
+                              {isPdf && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                                  PDF
+                                </span>
+                              )}
                               <span className="text-xs font-semibold opacity-75">Mở lúc: {item.visitedAt}</span>
                             </div>
                             <h3 className="text-sm sm:text-base font-extrabold">{item.title}</h3>
                             <p className="text-xs text-[#0055B3] dark:text-cyan-300 font-mono truncate max-w-xl">
-                              {item.url}
+                              {getPublicShareUrl(item.url)}
                             </p>
                           </div>
 
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="glass-btn alg-btn-blue self-start sm:self-center gap-1.5 px-4 py-2 text-xs"
-                          >
-                            <span>Mở lại link</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                          <div className="flex items-center gap-1.5 self-start sm:self-center">
+                            {isPdf && (
+                              <button
+                                type="button"
+                                onClick={() => handlePreviewPdf(item as any)}
+                                className="glass-btn alg-btn-blue gap-1.5 px-3.5 py-2 text-xs font-bold"
+                                title="Xem PDF trực tiếp trong website"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                                <span>Xem PDF</span>
+                              </button>
+                            )}
+                            <a
+                              href={fullUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="glass-btn gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                              title={isPdf ? 'Mở trực tiếp trên Chrome' : 'Mở lại link'}
+                            >
+                              <span>{isPdf ? 'Mở Chrome' : 'Mở lại link'}</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyDocumentLink(item as any)}
+                              className="glass-btn p-2 text-slate-800 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-cyan-300"
+                              title="Sao chép liên kết"
+                              aria-label="Sao chép link"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
                       );
                     })}
@@ -3456,6 +3724,16 @@ export default function App() {
             <ArrowUp className="w-5 h-5" />
           </button>
         )}
+
+        {/* =====================================================================
+            TRÌNH XEM PDF TRỰC TIẾP TRÊN WEBSITE (LIQUID GLASS IFRAME VIEWER)
+        ===================================================================== */}
+        <PdfViewerModal
+          document={previewPdfDoc}
+          isOpen={previewPdfDoc !== null}
+          onClose={() => setPreviewPdfDoc(null)}
+          onToast={addToast}
+        />
 
         {/* =====================================================================
             HỆ THỐNG TOAST THÔNG BÁO LIQUID GLASS

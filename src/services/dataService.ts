@@ -8,12 +8,18 @@ export interface ValidationReport {
 }
 
 /**
- * Kiểm tra URL an toàn, chỉ chấp nhận giao thức http: hoặc https:
+ * Kiểm tra URL an toàn, chỉ chấp nhận giao thức http: hoặc https:,
+ * hoặc các đường dẫn tương đối nội bộ như /documents/...
  */
 export function isSafeHttpUrl(rawUrl: unknown): boolean {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return false;
+  const trimmed = rawUrl.trim();
+  // Chấp nhận các đường dẫn tương đối an toàn trong dự án (ví dụ: /documents/toan-cao-cap-1.pdf)
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return true;
+  }
   try {
-    const parsed = new URL(rawUrl.trim());
+    const parsed = new URL(trimmed);
     return parsed.protocol === 'http:' || parsed.protocol === 'https:';
   } catch {
     return false;
@@ -21,14 +27,105 @@ export function isSafeHttpUrl(rawUrl: unknown): boolean {
 }
 
 /**
- * Trích xuất tên miền nguồn từ URL hợp lệ
+ * Trích xuất tên miền nguồn hoặc định dạng hiển thị từ URL hợp lệ
  */
 export function extractHostname(rawUrl: string): string {
+  if (!rawUrl) return 'nguồn-học-tập';
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('/documents/') || trimmed.toLowerCase().endsWith('.pdf')) {
+    return 'Tài liệu PDF EPU';
+  }
+  if (trimmed.startsWith('/')) {
+    return typeof window !== 'undefined' ? window.location.hostname : 'trangchutl.pages.dev';
+  }
   try {
-    const parsed = new URL(rawUrl);
+    const parsed = new URL(trimmed);
     return parsed.hostname.replace(/^www\./i, '');
   } catch {
     return 'nguồn-học-tập';
+  }
+}
+
+/**
+ * Chuyển đổi đường dẫn tài liệu thành URL đầy đủ sử dụng đúng domain website đã deploy.
+ * Hỗ trợ đường dẫn tương đối như /documents/toan-cao-cap-1.pdf.
+ */
+export function resolveDocumentUrl(rawUrl: string): string {
+  if (!rawUrl) return '';
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  const cleanPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return `${window.location.origin}${cleanPath}`;
+  }
+  return `https://trangchutl.pages.dev${cleanPath}`;
+}
+
+/**
+ * Trả về đường link chia sẻ công khai chuẩn (sử dụng domain thật đã deploy).
+ * Nếu đang chạy thử nghiệm ở localhost, tự động dùng domain deploy https://trangchutl.pages.dev
+ * để khi người dùng sao chép link gửi cho người khác, link luôn mở được công khai 100%.
+ */
+export function getPublicShareUrl(rawUrl: string): string {
+  if (!rawUrl) return '';
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  const cleanPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  if (typeof window !== 'undefined' && window.location?.hostname) {
+    const host = window.location.hostname;
+    if (host !== 'localhost' && host !== '127.0.0.1') {
+      return `${window.location.origin}${cleanPath}`;
+    }
+  }
+  return `https://trangchutl.pages.dev${cleanPath}`;
+}
+
+/**
+ * Kiểm tra xem tài liệu có phải là định dạng PDF hay không.
+ */
+export function isPdfDocument(doc: DocumentItem | { url?: string; format?: string } | null | undefined): boolean {
+  if (!doc) return false;
+  if (doc.format === 'pdf') return true;
+  if (typeof doc.url === 'string') {
+    const cleanUrl = doc.url.split('?')[0].split('#')[0].toLowerCase().trim();
+    return cleanUrl.endsWith('.pdf');
+  }
+  return false;
+}
+
+/**
+ * Sao chép văn bản an toàn vào Clipboard hỗ trợ cả HTTPS và HTTP fallback
+ */
+export async function copyToClipboard(text: string): Promise<boolean> {
+  if (!text) return false;
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback sang textarea bên dưới
+  }
+
+  try {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    const successful = document.execCommand('copy');
+    textArea.remove();
+    return successful;
+  } catch {
+    return false;
   }
 }
 
@@ -149,6 +246,16 @@ export function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnin
       }
     }
 
+    const format =
+      typeof obj.format === 'string'
+        ? (obj.format.trim().toLowerCase() as string)
+        : url.toLowerCase().split('?')[0].endsWith('.pdf')
+        ? 'pdf'
+        : undefined;
+
+    const fileSize = typeof obj.fileSize === 'string' ? obj.fileSize.trim() : undefined;
+    const pages = typeof obj.pages === 'number' && Number.isFinite(obj.pages) ? obj.pages : undefined;
+
     valid.push({
       id,
       title,
@@ -159,12 +266,15 @@ export function sanitizeDocuments(raw: unknown): { valid: DocumentItem[]; warnin
       url,
       category: typeof obj.category === 'string' && obj.category.trim() ? obj.category.trim() : 'chua-phan-loai',
       tags,
-      icon: typeof obj.icon === 'string' && obj.icon.trim() ? obj.icon.trim() : 'book-open',
+      icon: typeof obj.icon === 'string' && obj.icon.trim() ? obj.icon.trim() : (format === 'pdf' ? 'file-text' : 'book-open'),
       featured: typeof obj.featured === 'boolean' ? obj.featured : false,
       isNew: typeof obj.isNew === 'boolean' ? obj.isNew : false,
       active: isActive,
       order: typeof obj.order === 'number' && Number.isFinite(obj.order) ? obj.order : idx + 1,
       addedAt: typeof obj.addedAt === 'string' ? obj.addedAt.trim() : undefined,
+      format,
+      fileSize,
+      pages,
     });
   });
 

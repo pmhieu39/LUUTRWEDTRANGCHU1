@@ -142,5 +142,94 @@
     "active": true,
     "order": 8,
     "addedAt": "2026-10-27"
+  },
+  {
+    "id": "toan-cao-cap-1-epu",
+    "title": "BÀI TẬP TOÁN CAO CẤP 1 EPU (2023) — Sưu tầm đề thi & Bài tập có đáp án",
+    "description": "Tài liệu học tập lưu hành nội bộ trường Đại học Điện Lực: 14 trang bài tập chuẩn Số phức, Ma trận & Định thức, Hệ phương trình tuyến tính, Không gian véc tơ, Ánh xạ tuyến tính, Dạng toàn phương và Bài tập ứng dụng.",
+    "url": "/documents/toan-cao-cap-1.pdf",
+    "category": "dai-cuong",
+    "tags": [
+      "Toán 1",
+      "Toán cao cấp",
+      "EPU",
+      "Bài tập",
+      "PDF"
+    ],
+    "icon": "file-text",
+    "format": "pdf",
+    "fileSize": "563 KB",
+    "pages": 14,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 9,
+    "addedAt": "2026-10-28"
+  },
+  {
+    "id": "dap-an-toan-1-epu",
+    "title": "ĐÁP ÁN VÀ ĐỀ CƯƠNG TOÁN CAO CẤP 1 EPU",
+    "description": "File PDF đáp án và hướng dẫn giải bài tập Toán cao cấp 1 Đại học Điện Lực. Hỗ trợ xem trực tiếp trên Chrome hoặc nhúng iframe mượt mà.",
+    "url": "/documents/dap-an.pdf",
+    "category": "de-thi",
+    "tags": [
+      "Đáp án",
+      "Đề thi",
+      "Toán 1",
+      "EPU",
+      "PDF"
+    ],
+    "icon": "file-check-2",
+    "format": "pdf",
+    "fileSize": "563 KB",
+    "pages": 14,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 10,
+    "addedAt": "2026-10-28"
+  },
+  {
+    "id": "de-cuong-hoa-2023-epu",
+    "title": "ĐỀ CƯƠNG ÔN TẬP MÔN HÓA 2023 EPU",
+    "description": "Đề cương ôn tập chi tiết môn Hóa học đại cương dành riêng cho sinh viên Đại học Điện Lực.",
+    "url": "/documents/de-cuong-hoa-2023.pdf",
+    "category": "dai-cuong",
+    "tags": [
+      "Hóa",
+      "Đề cương",
+      "EPU",
+      "PDF"
+    ],
+    "icon": "flask-conical",
+    "format": "pdf",
+    "fileSize": "371 KB",
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "order": 11,
+    "addedAt": "2026-10-28"
+  },
+  {
+    "id": "ngan-hang-cau-hoi-triet-hoc-450-cau-epu",
+    "title": "NGÂN HÀNG 450 CÂU HỎI TRẮC NGHIỆM TRIẾT HỌC MÁC - LÊNIN EPU",
+    "description": "Ngân hàng 450 câu hỏi trắc nghiệm ôn tập và luyện thi môn Triết học Mác - Lênin trường Đại học Điện Lực.",
+    "url": "/documents/ngan-hang-cau-hoi-triet-hoc-450-cau.pdf",
+    "category": "dai-cuong",
+    "tags": [
+      "Triết học",
+      "Trắc nghiệm",
+      "450 câu",
+      "EPU",
+      "PDF"
+    ],
+    "icon": "library",
+    "format": "pdf",
+    "fileSize": "177 KB",
+    "featured": false,
+    "isNew": true,
+    "active": true,
+    "order": 12,
+    "addedAt": "2026-10-28"
   }
 ]
