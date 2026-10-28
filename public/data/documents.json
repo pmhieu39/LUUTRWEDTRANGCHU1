@@ -208,5 +208,27 @@
     "active": true,
     "order": 11,
     "addedAt": "2026-10-28"
+  },
+  {
+    "id": "100-de-thi-toan-cao-cap-2-epu",
+    "title": "100 ĐỀ THI TOÁN CAO CẤP 2 EPU — Bộ Môn Toán Khoa KHTN",
+    "description": "Bộ sưu tập 100 đề thi kiểm tra điều kiện môn Toán cao cấp 2 hệ Đại học trường Đại học Điện Lực (60 phút/đề) bao gồm các dạng bài: Cực trị hàm nhiều biến, Phương trình vi phân, Tích phân đường loại 1 & 2, Tích phân kép, Chuỗi số, Chuỗi lũy thừa và Ứng dụng thực tế.",
+    "url": "/documents/100-de-thi-toan-cao-cap-2.pdf",
+    "category": "de-thi",
+    "tags": [
+      "PDF",
+      "đại cương",
+      "EPU",
+      "Đề thi"
+    ],
+    "icon": "calculator",
+    "format": "pdf",
+    "fileSize": "489 KB",
+    "pages": 100,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 12,
+    "addedAt": "2026-10-28"
   }
 ]
