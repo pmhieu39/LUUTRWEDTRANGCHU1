@@ -306,7 +306,11 @@ function isSafeHttpUrl(rawUrl: unknown): boolean {
 function extractHostname(rawUrl: string): string {
   if (!rawUrl) return 'nguồn-học-tập';
   const trimmed = rawUrl.trim();
-  if (trimmed.startsWith('/documents/') || trimmed.toLowerCase().endsWith('.pdf')) {
+  const lower = trimmed.toLowerCase();
+  if (lower.endsWith('.ppt') || lower.endsWith('.pptx')) {
+    return 'Slide Bài giảng PPT';
+  }
+  if (trimmed.startsWith('/documents/') || lower.endsWith('.pdf')) {
     return 'Tài liệu PDF EPU';
   }
   if (trimmed.startsWith('/')) {
@@ -2921,7 +2925,7 @@ export default function App() {
                                   <Copy className="w-3.5 h-3.5" />
                                 </button>
                                 <a
-                                  href={doc.url}
+                                  href={resolveDocumentUrl(doc.url)}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => {
@@ -2932,7 +2936,13 @@ export default function App() {
                                     doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
                                   }`}
                                 >
-                                  <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
+                                  <span>
+                                    {doc.active === false
+                                      ? 'Mở (Tạm ngưng)'
+                                      : doc.format === 'ppt'
+                                      ? 'Tải bài giảng (.PPT)'
+                                      : 'Mở tài liệu'}
+                                  </span>
                                   <ExternalLink className="w-3.5 h-3.5" />
                                 </a>
                               </div>
@@ -3104,7 +3114,7 @@ export default function App() {
                               <Copy className="w-4 h-4" />
                             </button>
                             <a
-                              href={doc.url}
+                              href={resolveDocumentUrl(doc.url)}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => {
@@ -3115,7 +3125,13 @@ export default function App() {
                                 doc.active !== false ? 'alg-btn-blue' : 'alg-btn-rose'
                               }`}
                             >
-                              <span>{doc.active !== false ? 'Mở tài liệu' : 'Mở (Tạm ngưng)'}</span>
+                              <span>
+                                {doc.active === false
+                                  ? 'Mở (Tạm ngưng)'
+                                  : doc.format === 'ppt'
+                                  ? 'Tải bài giảng (.PPT)'
+                                  : 'Mở tài liệu'}
+                              </span>
                               <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           </div>

@@ -248,5 +248,48 @@
     "active": true,
     "order": 13,
     "addedAt": "2026-10-28"
+  },
+  {
+    "id": "bai-tap-ve-ky-thuat-1-epu",
+    "title": "BÀI TẬP VẼ KỸ THUẬT 1 EPU — Bộ Môn Công Nghệ Chế Tạo Máy",
+    "description": "Sách bài tập Vẽ kỹ thuật 1 lưu hành nội bộ Đại học Điện Lực (56 trang) gồm: Tiêu chuẩn bản vẽ TCVN, tuyển tập bài tập thực hành vẽ 3 hình chiếu vuông góc, dựng hình chiếu trục đo và hướng dẫn làm bài tập lớn khổ A3.",
+    "url": "/documents/bai-tap-ve-ky-thuat-1.pdf",
+    "category": "dai-cuong",
+    "tags": [
+      "PDF",
+      "đại cương",
+      "EPU",
+      "Bài tập"
+    ],
+    "icon": "compass",
+    "format": "pdf",
+    "fileSize": "2.9 MB",
+    "pages": 56,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 14,
+    "addedAt": "2026-10-28"
+  },
+  {
+    "id": "bai-giang-ve-ky-thuat-ppt-epu",
+    "title": "BÀI GIẢNG VẼ KỸ THUẬT 1 EPU — Slide Thuyết Trình & Bài Giảng Điện Tử",
+    "description": "Bộ slide bài giảng điện tử môn Vẽ kỹ thuật 1 Đại học Điện Lực (15.2 MB) đầy đủ nội dung: Tiêu chuẩn bản vẽ, các phép chiếu & hình chiếu thẳng góc, hình chiếu trục đo, hình cắt - mặt cắt và bản vẽ chi tiết máy.",
+    "url": "/documents/bai-giang-ve-ky-thuat.ppt",
+    "category": "bai-giang",
+    "tags": [
+      "đại cương",
+      "Bài giảng",
+      "EPU",
+      "PPT"
+    ],
+    "icon": "presentation",
+    "format": "ppt",
+    "fileSize": "15.2 MB",
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 15,
+    "addedAt": "2026-10-28"
   }
 ]

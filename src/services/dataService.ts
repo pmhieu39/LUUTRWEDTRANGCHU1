@@ -32,7 +32,11 @@ export function isSafeHttpUrl(rawUrl: unknown): boolean {
 export function extractHostname(rawUrl: string): string {
   if (!rawUrl) return 'nguồn-học-tập';
   const trimmed = rawUrl.trim();
-  if (trimmed.startsWith('/documents/') || trimmed.toLowerCase().endsWith('.pdf')) {
+  const lower = trimmed.toLowerCase();
+  if (lower.endsWith('.ppt') || lower.endsWith('.pptx')) {
+    return 'Slide Bài giảng PPT';
+  }
+  if (trimmed.startsWith('/documents/') || lower.endsWith('.pdf')) {
     return 'Tài liệu PDF EPU';
   }
   if (trimmed.startsWith('/')) {
