@@ -144,6 +144,24 @@
     "addedAt": "2026-10-27"
   },
   {
+    "id": "hoa-hoc-epu",
+    "title": "HÓA HỌC EPU — Đại Cương Về Hóa Học Trong KHVL",
+    "description": "Nền tảng học tập & ôn thi trắc nghiệm môn Hóa học dành cho sinh viên EPU: ngân hàng 202 câu hỏi chuẩn hóa, công thức KaTeX, luyện thi thông minh, Pomodoro tập trung và thi thử trực tuyến.",
+    "url": "https://hoahocepu1.mh39.workers.dev/",
+    "category": "de-thi",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "flask-conical",
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 9,
+    "addedAt": "2026-10-28"
+  },
+  {
     "id": "dap-an-toan-1-epu",
     "title": "ĐÁP ÁN VÀ ĐỀ CƯƠNG TOÁN CAO CẤP 1 EPU",
     "description": "File PDF đáp án và hướng dẫn giải bài tập Toán cao cấp 1 Đại học Điện Lực. Hỗ trợ xem trực tiếp trên Chrome hoặc nhúng iframe mượt mà.",
@@ -162,7 +180,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 9,
+    "order": 10,
     "addedAt": "2026-10-28"
   },
   {
@@ -184,7 +202,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 10,
+    "order": 11,
     "addedAt": "2026-10-28"
   },
   {
@@ -206,7 +224,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 11,
+    "order": 12,
     "addedAt": "2026-10-28"
   },
   {
@@ -228,7 +246,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 12,
+    "order": 13,
     "addedAt": "2026-10-28"
   }
 ]
