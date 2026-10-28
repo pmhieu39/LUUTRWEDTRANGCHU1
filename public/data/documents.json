@@ -291,5 +291,49 @@
     "active": true,
     "order": 15,
     "addedAt": "2026-10-28"
+  },
+  {
+    "id": "100-de-thi-xac-suat-thong-ke-epu",
+    "title": "100 ĐỀ THI XÁC SUẤT THỐNG KÊ EPU — Bộ Môn Toán Khoa KHTN",
+    "description": "Bộ 100 đề kiểm tra điều kiện môn Xác suất thống kê hệ Đại học trường Đại học Điện Lực (60 phút/đề) bao gồm các dạng bài: Biến ngẫu nhiên, Bảng phân phối xác suất, Ước lượng khoảng tin cậy đối xứng, Kiểm định giả thuyết thống kê và Bài toán thực tế.",
+    "url": "/documents/100-de-thi-xac-suat-thong-ke.pdf",
+    "category": "dai-cuong",
+    "tags": [
+      "PDF",
+      "đại cương",
+      "EPU",
+      "Đề thi"
+    ],
+    "icon": "bar-chart-2",
+    "format": "pdf",
+    "fileSize": "321 KB",
+    "pages": 100,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 16,
+    "addedAt": "2026-10-29"
+  },
+  {
+    "id": "bai-tap-xac-suat-thong-ke-epu",
+    "title": "BÀI TẬP XÁC SUẤT THỐNG KÊ EPU (2023 - 2024) — Lý Thuyết & Bài Tập",
+    "description": "Tài liệu bài tập lý thuyết Xác suất và Thống kê toán Đại học Điện Lực (23 trang) gồm: Biến cố ngẫu nhiên & xác suất (cổ điển, Bernoulli, Bayes), Quy luật phân phối xác suất, Ước lượng khoảng, Kiểm định giả thuyết và Đầy đủ bảng tra phụ lục Gauss, Laplace, Student.",
+    "url": "/documents/bai-tap-xac-suat-thong-ke.pdf",
+    "category": "dai-cuong",
+    "tags": [
+      "PDF",
+      "đại cương",
+      "EPU",
+      "Bài tập"
+    ],
+    "icon": "bar-chart-2",
+    "format": "pdf",
+    "fileSize": "7.6 MB",
+    "pages": 23,
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 17,
+    "addedAt": "2026-10-29"
   }
 ]

@@ -23,6 +23,7 @@ import {
   FileText,
   ShieldCheck,
   FlaskConical,
+  BarChart2,
 } from 'lucide-react';
 import { BRAND_ICONS } from '../data/brandIcons';
 
@@ -50,6 +51,7 @@ const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
   'file-text': FileText,
   'shield-check': ShieldCheck,
   'flask-conical': FlaskConical,
+  'bar-chart-2': BarChart2,
 };
 
 interface DynamicIconProps {
