@@ -162,6 +162,42 @@
     "addedAt": "2026-10-28"
   },
   {
+    "id": "tu-tuong-ho-chi-minh-epu",
+    "title": "TƯ TƯỞNG HỒ CHÍ MINH EPU — Môn Tư Tưởng Hồ Chí Minh EPU",
+    "description": "Nền tảng ôn tập và thi thử trắc nghiệm môn Tư tưởng Hồ Chí Minh dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết các chương, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
+    "url": "https://tutuonghochiminh1.mh39.workers.dev/",
+    "category": "de-thi",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "bookmark",
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 10,
+    "addedAt": "2026-10-29"
+  },
+  {
+    "id": "lich-su-dang-epu",
+    "title": "LỊCH SỬ ĐẢNG EPU — Môn Lịch Sử Đảng Cộng Sản Việt Nam EPU",
+    "description": "Hệ thống ôn tập và khảo thí môn Lịch sử Đảng Cộng sản Việt Nam dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết các giai đoạn lịch sử, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
+    "url": "https://lichsudangepu1.mh39.workers.dev/",
+    "category": "de-thi",
+    "tags": [
+      "đại cương",
+      "EPU",
+      "Ôn thi"
+    ],
+    "icon": "landmark",
+    "featured": false,
+    "isNew": true,
+    "active": false,
+    "order": 11,
+    "addedAt": "2026-10-29"
+  },
+  {
     "id": "dap-an-toan-1-epu",
     "title": "ĐÁP ÁN VÀ ĐỀ CƯƠNG TOÁN CAO CẤP 1 EPU",
     "description": "File PDF đáp án và hướng dẫn giải bài tập Toán cao cấp 1 Đại học Điện Lực. Hỗ trợ xem trực tiếp trên Chrome hoặc nhúng iframe mượt mà.",
@@ -180,7 +216,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 10,
+    "order": 12,
     "addedAt": "2026-10-28"
   },
   {
@@ -202,7 +238,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 11,
+    "order": 13,
     "addedAt": "2026-10-28"
   },
   {
@@ -224,7 +260,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 12,
+    "order": 14,
     "addedAt": "2026-10-28"
   },
   {
@@ -246,7 +282,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 13,
+    "order": 15,
     "addedAt": "2026-10-28"
   },
   {
@@ -268,7 +304,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 14,
+    "order": 16,
     "addedAt": "2026-10-28"
   },
   {
@@ -289,7 +325,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 15,
+    "order": 17,
     "addedAt": "2026-10-28"
   },
   {
@@ -311,7 +347,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 16,
+    "order": 18,
     "addedAt": "2026-10-29"
   },
   {
@@ -333,7 +369,7 @@
     "featured": true,
     "isNew": true,
     "active": true,
-    "order": 17,
+    "order": 19,
     "addedAt": "2026-10-29"
   }
 ]
