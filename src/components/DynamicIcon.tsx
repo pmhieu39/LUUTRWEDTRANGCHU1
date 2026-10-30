@@ -26,6 +26,7 @@ import {
   BarChart2,
   Landmark,
   Flag,
+  CircuitBoard,
 } from 'lucide-react';
 import { BRAND_ICONS } from '../data/brandIcons';
 
@@ -56,6 +57,7 @@ const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
   'bar-chart-2': BarChart2,
   'landmark': Landmark,
   'flag': Flag,
+  'circuit-board': CircuitBoard,
 };
 
 interface DynamicIconProps {
