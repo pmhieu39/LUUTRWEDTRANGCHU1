@@ -199,7 +199,7 @@
   },
   {
     "id": "mo-phong-mach-dien-epu",
-    "title": "MÔ PHỎNG MẠCH ĐIỆN TOÀN DIỆN — MH Circuit Simulator EPU",
+    "title": "MÔ PHỎNG MẠCH ĐIỆN TOÀN DIỆN — MH Simulator EPU",
     "description": "Công cụ mô phỏng mạch điện toàn diện thời gian thực dành cho sinh viên EPU: hỗ trợ 13 nhóm linh kiện (nguồn AC/DC, RLC, diode, transistor, op-amp, IC 555, cổng logic), hiển thị điện áp & dòng điện trực quan (HUD V&I), máy hiện sóng Oscilloscope và hỗ trợ lưu/mở file mạch JSON.",
     "url": "https://linhkienmach1.mh39.workers.dev/",
     "category": "cong-cu",
