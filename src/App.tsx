@@ -52,7 +52,6 @@ import {
   HelpCircle,
   Sliders,
   Palette,
-  Lock,
   Eye,
   Copy,
   ChevronDown,
@@ -2083,7 +2082,7 @@ export default function App() {
                 resetFilters();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-3 text-left group focus:outline-none"
+              className="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none shrink-0"
             >
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-white/95 p-1.5 flex items-center justify-center shadow-lg border border-white/80 dark:border-white/40 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
                 <img
@@ -2095,13 +2094,13 @@ export default function App() {
                   }}
                 />
               </div>
-              <div>
+              <div className="shrink-0 whitespace-nowrap">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold tracking-tight text-base sm:text-lg text-slate-950 dark:text-white drop-shadow-sm">
+                  <span className="font-extrabold tracking-tight text-base sm:text-lg text-slate-950 dark:text-white drop-shadow-sm whitespace-nowrap">
                     MH HUB
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-900 dark:text-slate-200 hidden sm:block font-bold tracking-wider">
+                <p className="text-[11px] text-slate-900 dark:text-slate-200 hidden sm:block font-bold tracking-wider whitespace-nowrap">
                   TRA CỨU TÀI LIỆU EPU
                 </p>
               </div>
@@ -2195,18 +2194,10 @@ export default function App() {
                 </span>
               </button>
 
-              {/* Huy hiệu khóa thanh tab cố định (Tab bar locked) */}
-              <div
-                className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-white/50 dark:bg-black/35 rounded-full border border-white/50 dark:border-white/15 select-none cursor-default whitespace-nowrap shrink-0 ml-0.5"
-                title="Tab bar locked: Cấu trúc và thứ tự tab được khóa cố định an toàn"
-              >
-                <Lock className="w-3 h-3 text-slate-600 dark:text-slate-400" />
-                <span>Tab bar locked</span>
-              </div>
             </nav>
 
             {/* Cụm nút chức năng bên phải */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Nút Chuông Thông Báo & Cập Nhật Nhanh */}
               <button
                 ref={notificationButtonRef}
@@ -2305,10 +2296,6 @@ export default function App() {
               <div className="col-span-2 flex items-center justify-between px-2 pt-1 pb-1">
                 <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Menu Tab
-                </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-black/40 px-2 py-0.5 rounded-full border border-white/50 dark:border-white/15 select-none">
-                  <Lock className="w-3 h-3 text-slate-600 dark:text-slate-400" />
-                  <span>Tab bar locked</span>
                 </span>
               </div>
               <button
