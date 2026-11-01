@@ -1,0 +1,65 @@
+[
+  {
+    "id": "update-ho-tro-chia-se",
+    "title": "Thêm mục chính \"Hỗ trợ và Chia sẻ\" trên thanh Tab Bar",
+    "description": "Tích hợp mục điều hướng \"Hỗ trợ và Chia sẻ\" trên thanh Tab Bar với menu kính lỏng Liquid Glass trôi xuống độc lập, cung cấp 2 biểu mẫu trực tuyến Google Forms: \"Hỗ trợ\" (gửi yêu cầu trợ giúp, phản hồi lỗi học liệu) và \"Chia sẻ\" (đóng góp tài liệu, đề thi & đề cương hữu ích cho sinh viên EPU).",
+    "timestamp": "22:42 — 01/11/2026",
+    "date": "01/11/2026",
+    "time": "22:42",
+    "type": "feature",
+    "badge": "Tính năng mới",
+    "badgeColor": "blue",
+    "icon": "life-buoy",
+    "link": "https://docs.google.com/forms/d/e/1FAIpQLSdcWoDpw6jqc_y0xtUTyw3ql2yr-O8fn74F9uPpNTahciNZxw/viewform?usp=dialog",
+    "linkText": "Mở biểu mẫu Hỗ trợ EPU",
+    "secondaryLink": "https://docs.google.com/forms/d/e/1FAIpQLScYUtABENhAx_bXJ7dyRjOy0me4gN6890BPGrMukeOmAW-RzQ/viewform?usp=publish-editor",
+    "secondaryLinkText": "Mở biểu mẫu Chia sẻ EPU",
+    "highlights": [
+      "Thêm nút menu 'Hỗ trợ và Chia sẻ' kèm hiệu ứng trôi xuống chuẩn Apple Liquid Glass.",
+      "Mục phụ 1: 'Hỗ trợ' — Tiếp nhận thắc mắc, phản hồi và giải đáp học tập.",
+      "Mục phụ 2: 'Chia sẻ' — Tiếp nhận đề cương, đề thi mới đóng góp từ sinh viên EPU.",
+      "Hỗ trợ hoàn hảo cả trên Desktop lẫn Menu trên điện thoại di động (Responsive)."
+    ],
+    "isNew": true
+  },
+  {
+    "id": "update-mo-phong-mach-dien",
+    "title": "Bổ sung công cụ \"Mô phỏng mạch điện toàn diện — MH Circuit Simulator EPU\"",
+    "description": "Bổ sung nền tảng mô phỏng mạch điện tương tác thời gian thực vào danh mục \"Công cụ học tập\" (mục số 12 trong thư viện). Công cụ hỗ trợ 13 nhóm linh kiện điện tử chuyên sâu, đo trực quan điện áp & dòng điện HUD V&I, và máy hiện sóng Oscilloscope.",
+    "timestamp": "20:54 — 30/10/2026",
+    "date": "30/10/2026",
+    "time": "20:54",
+    "type": "tool",
+    "badge": "Công cụ mới",
+    "badgeColor": "emerald",
+    "icon": "circuit-board",
+    "link": "https://linhkienmach1.mh39.workers.dev/",
+    "linkText": "Trải nghiệm mô phỏng mạch điện",
+    "highlights": [
+      "Thêm vào danh mục 'Công cụ học tập' (cong-cu) với icon bảng mạch circuit-board.",
+      "Hỗ trợ 13 nhóm linh kiện: nguồn AC/DC, điện trở RLC, diode, transistor, op-amp, IC 555, cổng logic.",
+      "Hiển thị thông số điện áp (V) và dòng điện (I) trực tiếp trên dây dẫn trong thời gian thực.",
+      "Tích hợp máy hiện sóng Oscilloscope, hỗ trợ lưu và tải file sơ đồ mạch JSON."
+    ],
+    "isNew": true
+  },
+  {
+    "id": "update-tu-tuong-ho-chi-minh",
+    "title": "Bổ sung học phần \"Tư tưởng Hồ Chí Minh EPU\" & \"Lịch sử Đảng EPU\"",
+    "description": "Cập nhật 2 nền tảng ôn tập và khảo thí trắc nghiệm lý luận chính trị dành riêng cho sinh viên EPU: tổng hợp kiến thức lý thuyết các chương, ngân hàng câu hỏi đề cương và thi thử trực tuyến.",
+    "timestamp": "13:17 — 29/10/2026",
+    "date": "29/10/2026",
+    "time": "13:17",
+    "type": "document",
+    "badge": "Đề thi & Ôn tập",
+    "badgeColor": "purple",
+    "icon": "book-open",
+    "link": "https://tutuonghochiminh1.mh39.workers.dev/",
+    "linkText": "Mở môn Tư tưởng Hồ Chí Minh",
+    "highlights": [
+      "Tích hợp web app Tư tưởng Hồ Chí Minh EPU (thứ tự 10) trong danh mục Đề thi & Bài tập.",
+      "Cập nhật môn Lịch sử Đảng EPU (thứ tự 11) với tính năng lọc trạng thái linh hoạt."
+    ],
+    "isNew": false
+  }
+]

@@ -58,6 +58,9 @@ import {
   ChevronDown,
   Share2,
   LifeBuoy,
+  Bell,
+  BellRing,
+  Calendar,
 } from 'lucide-react';
 import { LiquidGlassSettingsModal } from './components/LiquidGlassSettingsModal';
 import { PdfViewerModal } from './components/PdfViewerModal';
@@ -164,7 +167,92 @@ export interface GlassPhysicsConfig {
 
 export type SortOption = 'order' | 'featured' | 'title-asc' | 'title-desc' | 'newest';
 export type ViewMode = 'grid' | 'list';
-export type ActiveTab = 'library' | 'favorites' | 'recent' | 'not-found';
+export type ActiveTab = 'library' | 'favorites' | 'recent' | 'updates' | 'not-found';
+
+export interface UpdateItem {
+  id: string;
+  title: string;
+  description: string;
+  timestamp: string;      // ví dụ: "22:42 — 01/11/2026"
+  date: string;           // "01/11/2026"
+  time: string;           // "22:42"
+  type: 'feature' | 'tool' | 'document' | 'system';
+  badge: string;          // "Tính năng mới", "Công cụ mới", "Đề thi & Ôn tập"
+  badgeColor?: 'blue' | 'emerald' | 'purple' | 'amber';
+  icon?: string;
+  link?: string;
+  linkText?: string;
+  secondaryLink?: string;
+  secondaryLinkText?: string;
+  highlights?: string[];
+  isNew?: boolean;
+}
+
+const DEFAULT_UPDATES: UpdateItem[] = [
+  {
+    id: 'update-ho-tro-chia-se',
+    title: 'Thêm mục chính "Hỗ trợ và Chia sẻ" trên thanh Tab Bar',
+    description: 'Tích hợp mục điều hướng "Hỗ trợ và Chia sẻ" trên thanh Tab Bar với menu kính lỏng Liquid Glass trôi xuống độc lập, cung cấp 2 biểu mẫu trực tuyến Google Forms: "Hỗ trợ" (gửi yêu cầu trợ giúp, phản hồi lỗi học liệu) và "Chia sẻ" (đóng góp tài liệu, đề thi & đề cương hữu ích cho sinh viên EPU).',
+    timestamp: '22:42 — 01/11/2026',
+    date: '01/11/2026',
+    time: '22:42',
+    type: 'feature',
+    badge: 'Tính năng mới',
+    badgeColor: 'blue',
+    icon: 'life-buoy',
+    link: 'https://docs.google.com/forms/d/e/1FAIpQLSdcWoDpw6jqc_y0xtUTyw3ql2yr-O8fn74F9uPpNTahciNZxw/viewform?usp=dialog',
+    linkText: 'Mở biểu mẫu Hỗ trợ EPU',
+    secondaryLink: 'https://docs.google.com/forms/d/e/1FAIpQLScYUtABENhAx_bXJ7dyRjOy0me4gN6890BPGrMukeOmAW-RzQ/viewform?usp=publish-editor',
+    secondaryLinkText: 'Mở biểu mẫu Chia sẻ EPU',
+    highlights: [
+      "Thêm nút menu 'Hỗ trợ và Chia sẻ' kèm hiệu ứng trôi xuống chuẩn Apple Liquid Glass.",
+      "Mục phụ 1: 'Hỗ trợ' — Tiếp nhận thắc mắc, phản hồi và giải đáp học tập.",
+      "Mục phụ 2: 'Chia sẻ' — Tiếp nhận đề cương, đề thi mới đóng góp từ sinh viên EPU.",
+      'Hỗ trợ hoàn hảo cả trên Desktop lẫn Menu trên điện thoại di động (Responsive).'
+    ],
+    isNew: true
+  },
+  {
+    id: 'update-mo-phong-mach-dien',
+    title: 'Bổ sung công cụ "Mô phỏng mạch điện toàn diện — MH Circuit Simulator EPU"',
+    description: 'Bổ sung nền tảng mô phỏng mạch điện tương tác thời gian thực vào danh mục "Công cụ học tập" (mục số 12 trong thư viện). Công cụ hỗ trợ 13 nhóm linh kiện điện tử chuyên sâu, đo trực quan điện áp & dòng điện HUD V&I, và máy hiện sóng Oscilloscope.',
+    timestamp: '20:54 — 30/10/2026',
+    date: '30/10/2026',
+    time: '20:54',
+    type: 'tool',
+    badge: 'Công cụ mới',
+    badgeColor: 'emerald',
+    icon: 'circuit-board',
+    link: 'https://linhkienmach1.mh39.workers.dev/',
+    linkText: 'Trải nghiệm mô phỏng mạch điện',
+    highlights: [
+      "Thêm vào danh mục 'Công cụ học tập' (cong-cu) với icon bảng mạch circuit-board.",
+      'Hỗ trợ 13 nhóm linh kiện: nguồn AC/DC, điện trở RLC, diode, transistor, op-amp, IC 555, cổng logic.',
+      'Hiển thị thông số điện áp (V) và dòng điện (I) trực tiếp trên dây dẫn trong thời gian thực.',
+      'Tích hợp máy hiện sóng Oscilloscope, hỗ trợ lưu và tải file sơ đồ mạch JSON.'
+    ],
+    isNew: true
+  },
+  {
+    id: 'update-tu-tuong-ho-chi-minh',
+    title: 'Bổ sung học phần "Tư tưởng Hồ Chí Minh EPU" & "Lịch sử Đảng EPU"',
+    description: 'Cập nhật 2 nền tảng ôn tập và khảo thí trắc nghiệm lý luận chính trị dành riêng cho sinh viên EPU: tổng hợp kiến thức lý thuyết các chương, ngân hàng câu hỏi đề cương và thi thử trực tuyến.',
+    timestamp: '13:17 — 29/10/2026',
+    date: '29/10/2026',
+    time: '13:17',
+    type: 'document',
+    badge: 'Đề thi & Ôn tập',
+    badgeColor: 'purple',
+    icon: 'book-open',
+    link: 'https://tutuonghochiminh1.mh39.workers.dev/',
+    linkText: 'Mở môn Tư tưởng Hồ Chí Minh',
+    highlights: [
+      'Tích hợp web app Tư tưởng Hồ Chí Minh EPU (thứ tự 10) trong danh mục Đề thi & Bài tập.',
+      'Cập nhật môn Lịch sử Đảng EPU (thứ tự 11) với tính năng lọc trạng thái linh hoạt.'
+    ],
+    isNew: false
+  }
+];
 
 // ============================================================================
 // 2. CẤU HÌNH GIAO DIỆN KÍNH APPLE-STYLE PALETTE (KHÔNG HARDCODE DỮ LIỆU TÀI LIỆU)
@@ -700,6 +788,9 @@ export default function App() {
   const [supportDropdownOpen, setSupportDropdownOpen] = useState<boolean>(false);
   const [dropdownCoords, setDropdownCoords] = useState<{ top: number; left: number } | null>(null);
   const [mobileSupportOpen, setMobileSupportOpen] = useState<boolean>(false);
+  const [updatesList, setUpdatesList] = useState<UpdateItem[]>(DEFAULT_UPDATES);
+  const [notificationDropdownOpen, setNotificationDropdownOpen] = useState<boolean>(false);
+  const [notificationCoords, setNotificationCoords] = useState<{ top: number; left: number } | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -707,6 +798,8 @@ export default function App() {
   const catalogSectionRef = useRef<HTMLDivElement>(null);
   const supportDropdownRef = useRef<HTMLDivElement>(null);
   const supportButtonRef = useRef<HTMLButtonElement>(null);
+  const notificationDropdownRef = useRef<HTMLDivElement>(null);
+  const notificationButtonRef = useRef<HTMLButtonElement>(null);
 
   // --- Hàm hiển thị Toast thông báo ---
   const addToast = useCallback((message: string, type: 'success' | 'info' | 'warning' = 'info') => {
@@ -725,13 +818,18 @@ export default function App() {
 
       try {
         const versionQuery = isManualRefresh ? `?v=${Date.now()}` : '';
-        const [catJson, docJson] = await Promise.all([
+        const [catJson, docJson, updateJson] = await Promise.all([
           fetchAndParseJsonFile(`/data/categories.json${versionQuery}`, 'public/data/categories.json', isManualRefresh),
           fetchAndParseJsonFile(`/data/documents.json${versionQuery}`, 'public/data/documents.json', isManualRefresh),
+          fetchAndParseJsonFile(`/data/updates.json${versionQuery}`, 'public/data/updates.json', isManualRefresh).catch(() => DEFAULT_UPDATES),
         ]);
 
         const catSanitized = sanitizeCategories(catJson);
         const docSanitized = sanitizeDocuments(docJson);
+
+        if (Array.isArray(updateJson) && updateJson.length > 0) {
+          setUpdatesList(updateJson);
+        }
 
         const timestamp = new Date().toLocaleTimeString('vi-VN', {
           hour: '2-digit',
@@ -790,11 +888,12 @@ export default function App() {
         if (studioModalOpen) setStudioModalOpen(false);
         if (colorPickerOpen) setColorPickerOpen(false);
         if (supportDropdownOpen) setSupportDropdownOpen(false);
+        if (notificationDropdownOpen) setNotificationDropdownOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [commandPaletteOpen, playgroundOpen, studioModalOpen, colorPickerOpen, supportDropdownOpen]);
+  }, [commandPaletteOpen, playgroundOpen, studioModalOpen, colorPickerOpen, supportDropdownOpen, notificationDropdownOpen]);
 
   // Hàm mở/đóng dropdown Hỗ trợ và Chia sẻ với vị trí tọa độ động chuẩn xác
   const toggleSupportDropdown = useCallback(() => {
@@ -806,11 +905,29 @@ export default function App() {
           left: Math.round(rect.left + rect.width / 2),
         });
       }
+      setNotificationDropdownOpen(false);
       setSupportDropdownOpen(true);
     } else {
       setSupportDropdownOpen(false);
     }
   }, [supportDropdownOpen]);
+
+  // Hàm mở/đóng dropdown Cập nhật thông tin & Thông báo hệ thống
+  const toggleNotificationDropdown = useCallback(() => {
+    if (!notificationDropdownOpen) {
+      if (notificationButtonRef.current) {
+        const rect = notificationButtonRef.current.getBoundingClientRect();
+        setNotificationCoords({
+          top: Math.round(rect.bottom + 8),
+          left: Math.min(window.innerWidth - 180, Math.max(180, Math.round(rect.left + rect.width / 2))),
+        });
+      }
+      setSupportDropdownOpen(false);
+      setNotificationDropdownOpen(true);
+    } else {
+      setNotificationDropdownOpen(false);
+    }
+  }, [notificationDropdownOpen]);
 
   // Tự động định vị lại hoặc đóng dropdown Hỗ trợ và Chia sẻ khi cuộn trang hoặc đổi kích thước màn hình
   useEffect(() => {
@@ -832,6 +949,26 @@ export default function App() {
     };
   }, [supportDropdownOpen]);
 
+  // Tự động định vị lại hoặc đóng dropdown Thông báo khi cuộn trang hoặc đổi kích thước màn hình
+  useEffect(() => {
+    if (!notificationDropdownOpen) return;
+    const updatePosition = () => {
+      if (notificationButtonRef.current) {
+        const rect = notificationButtonRef.current.getBoundingClientRect();
+        setNotificationCoords({
+          top: Math.round(rect.bottom + 8),
+          left: Math.min(window.innerWidth - 180, Math.max(180, Math.round(rect.left + rect.width / 2))),
+        });
+      }
+    };
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, { passive: true });
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition);
+    };
+  }, [notificationDropdownOpen]);
+
   // Đóng dropdown Hỗ trợ và Chia sẻ khi click chuột ra ngoài
   useEffect(() => {
     if (!supportDropdownOpen) return;
@@ -849,6 +986,24 @@ export default function App() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [supportDropdownOpen]);
+
+  // Đóng dropdown Thông báo khi click chuột ra ngoài
+  useEffect(() => {
+    if (!notificationDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        notificationDropdownRef.current &&
+        !notificationDropdownRef.current.contains(target) &&
+        notificationButtonRef.current &&
+        !notificationButtonRef.current.contains(target)
+      ) {
+        setNotificationDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [notificationDropdownOpen]);
 
   useEffect(() => {
     if (commandPaletteOpen) {
@@ -2022,6 +2177,24 @@ export default function App() {
                 />
               </button>
 
+              {/* Mục Tab: CẬP NHẬT THÔNG TIN */}
+              <button
+                type="button"
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
+                onClick={() => setActiveTab('updates')}
+                className={`glass-btn px-3.5 py-2 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 transition-all duration-200 ${
+                  activeTab === 'updates' ? 'glass-btn-active font-bold ring-2 ring-amber-400/60' : ''
+                }`}
+                title="Cập nhật thông tin & Thông báo hệ thống"
+              >
+                <Bell className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
+                <span>Cập nhật</span>
+                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                  {updatesList.length}
+                </span>
+              </button>
+
               {/* Huy hiệu khóa thanh tab cố định (Tab bar locked) */}
               <div
                 className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-white/50 dark:bg-black/35 rounded-full border border-white/50 dark:border-white/15 select-none cursor-default whitespace-nowrap shrink-0 ml-0.5"
@@ -2034,6 +2207,27 @@ export default function App() {
 
             {/* Cụm nút chức năng bên phải */}
             <div className="flex items-center gap-2">
+              {/* Nút Chuông Thông Báo & Cập Nhật Nhanh */}
+              <button
+                ref={notificationButtonRef}
+                type="button"
+                onClick={toggleNotificationDropdown}
+                className={`relative glass-btn p-2.5 transition-all duration-200 shrink-0 ${
+                  notificationDropdownOpen
+                    ? 'glass-btn-active ring-2 ring-amber-400/60 shadow-amber-500/25'
+                    : ''
+                }`}
+                title="Cập nhật thông tin & Thông báo hệ thống"
+                aria-label="Xem thông báo cập nhật"
+              >
+                <Bell className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+                {updatesList.some((u) => u.isNew) && (
+                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-black text-white shadow-lg ring-2 ring-white dark:ring-slate-900 animate-pulse">
+                    {updatesList.filter((u) => u.isNew).length}
+                  </span>
+                )}
+              </button>
+
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
@@ -2161,6 +2355,21 @@ export default function App() {
               >
                 <Clock className="w-4 h-4" />
                 Lịch sử mở ({historyList.length})
+              </button>
+              <button
+                type="button"
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
+                onClick={() => {
+                  setActiveTab('updates');
+                  setMobileMenuOpen(false);
+                }}
+                className={`glass-btn p-2.5 text-xs gap-2 select-none ${
+                  activeTab === 'updates' ? 'glass-btn-active font-bold' : ''
+                }`}
+              >
+                <Bell className="w-4 h-4 text-amber-500" />
+                Cập nhật ({updatesList.length})
               </button>
 
               {/* Mục chính: HỖ TRỢ VÀ CHIA SẺ trên Mobile */}
@@ -2323,6 +2532,104 @@ export default function App() {
                 </div>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 dark:group-hover:text-emerald-300 transition-colors shrink-0" />
               </a>
+            </div>
+          </div>,
+          document.body
+        )}
+
+        {/* =====================================================================
+            DROPDOWN THÔNG BÁO CẬP NHẬT THÔNG TIN (PORTAL ĐỘC LẬP TRÊN DOCUMENT.BODY)
+        ===================================================================== */}
+        {notificationDropdownOpen && notificationCoords && typeof document !== 'undefined' && createPortal(
+          <div
+            ref={notificationDropdownRef}
+            data-liquid-ignore="true"
+            className="fixed z-[99999] w-88 max-w-[92vw] sm:w-96 p-3 rounded-2xl alg-surface backdrop-blur-2xl bg-white/95 dark:bg-slate-900/95 border border-white/80 dark:border-white/20 shadow-2xl shadow-blue-950/40 animate-in fade-in slide-in-from-top-2 duration-150 select-none pointer-events-auto"
+            style={{
+              position: 'fixed',
+              top: `${notificationCoords.top}px`,
+              left: `${notificationCoords.left}px`,
+              transform: 'translateX(-50%)',
+            }}
+            role="menu"
+          >
+            <div className="px-3 py-2 border-b border-white/60 dark:border-white/10 mb-2.5 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Bell className="w-4 h-4 text-amber-500" />
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                  Cập Nhật Thông Tin ({updatesList.length})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('updates');
+                  setNotificationDropdownOpen(false);
+                }}
+                className="text-[11px] font-bold text-[#007AFF] dark:text-cyan-300 hover:underline"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+
+            <div className="space-y-2 max-h-[65vh] overflow-y-auto pr-1">
+              {updatesList.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-3 rounded-xl bg-white/50 dark:bg-white/5 border border-white/60 dark:border-white/10 hover:border-[#007AFF]/30 transition-all text-left"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold ${
+                        item.badgeColor === 'emerald'
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                          : item.badgeColor === 'purple'
+                          ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30'
+                          : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-600 dark:text-slate-300 font-semibold flex items-center gap-1 shrink-0">
+                      <Clock className="w-3 h-3 text-[#0066CC] dark:text-cyan-300" />
+                      {item.timestamp}
+                    </span>
+                  </div>
+                  <h4 className="font-bold text-xs text-slate-900 dark:text-white leading-snug mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    {item.description}
+                  </p>
+                  {item.link && (
+                    <div className="mt-2 pt-2 border-t border-white/40 dark:border-white/10 flex items-center justify-between">
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setNotificationDropdownOpen(false)}
+                        className="text-[11px] font-bold text-[#007AFF] dark:text-cyan-300 hover:underline inline-flex items-center gap-1"
+                      >
+                        <span>{item.linkText || 'Xem liên kết'}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-2.5 pt-2 border-t border-white/60 dark:border-white/10 text-center">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('updates');
+                  setNotificationDropdownOpen(false);
+                }}
+                className="w-full glass-btn alg-btn-blue py-2 text-xs font-bold justify-center"
+              >
+                Mở trang Bản tin cập nhật chi tiết
+              </button>
             </div>
           </div>,
           document.body
@@ -3491,6 +3798,142 @@ export default function App() {
           )}
 
           {/* ===================================================================
+              TAB 4: CẬP NHẬT THÔNG TIN & THÔNG BÁO HỆ THỐNG
+          =================================================================== */}
+          {activeTab === 'updates' && (
+            <section className="space-y-6">
+              <div className="alg-surface p-6 sm:p-8">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/55 dark:border-white/15">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shadow-lg shadow-amber-500/10">
+                      <BellRing className="w-6 h-6 sm:w-7 sm:h-7" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                          Cập Nhật Thông Tin & Thông Báo
+                        </h2>
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                          {updatesList.length} bản tin
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">
+                        Nhật ký cập nhật tính năng mới, công cụ học tập và tài liệu học phần Đại học Điện Lực (EPU)
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('library')}
+                      className="glass-btn px-4 py-2 text-xs gap-1.5"
+                    >
+                      <Compass className="w-3.5 h-3.5" />
+                      <span>Về Thư viện</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => loadLibraryData(true)}
+                      className="glass-btn alg-btn-blue px-4 py-2 text-xs gap-1.5"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+                      <span>Làm mới dữ liệu</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Danh sách các bản tin cập nhật */}
+                <div className="mt-6 space-y-5">
+                  {updatesList.map((update) => (
+                    <article
+                      key={update.id}
+                      className="p-5 sm:p-6 rounded-2xl bg-white/40 dark:bg-white/5 border border-white/60 dark:border-white/10 hover:border-[#007AFF]/40 shadow-md transition-all duration-200"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                              update.badgeColor === 'emerald'
+                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                                : update.badgeColor === 'purple'
+                                ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30'
+                                : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
+                            }`}
+                          >
+                            <Sparkles className="w-3 h-3" />
+                            {update.badge}
+                          </span>
+                          {update.isNew && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white animate-pulse">
+                              Mới
+                            </span>
+                          )}
+                          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                            {update.title}
+                          </h3>
+                        </div>
+
+                        {/* Ngày tháng thời gian cập nhật */}
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/60 dark:bg-black/30 border border-white/70 dark:border-white/15 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 shrink-0">
+                          <Clock className="w-3.5 h-3.5 text-[#0066CC] dark:text-cyan-300" />
+                          <span>{update.timestamp}</span>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
+                        {update.description}
+                      </p>
+
+                      {update.highlights && update.highlights.length > 0 && (
+                        <div className="p-3.5 rounded-xl bg-white/50 dark:bg-black/20 border border-white/60 dark:border-white/10 mb-4 space-y-1.5">
+                          <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1">
+                            Chi tiết nội dung cập nhật:
+                          </div>
+                          <ul className="space-y-1">
+                            {update.highlights.map((hl, i) => (
+                              <li key={i} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
+                                <span className="text-emerald-500 font-bold shrink-0 mt-0.5">•</span>
+                                <span>{hl}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* Các nút mở liên kết trực tiếp */}
+                      <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                        {update.link && (
+                          <a
+                            href={update.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="glass-btn alg-btn-blue px-4 py-2 text-xs gap-1.5 font-bold"
+                          >
+                            <span>{update.linkText || 'Xem liên kết'}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {update.secondaryLink && (
+                          <a
+                            href={update.secondaryLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="glass-btn alg-btn-green px-4 py-2 text-xs gap-1.5 font-bold"
+                          >
+                            <span>{update.secondaryLinkText || 'Liên kết phụ'}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ===================================================================
               TRANG 404 LIQUID GLASS
           =================================================================== */}
           {activeTab === 'not-found' && (
@@ -3834,6 +4277,14 @@ export default function App() {
                 className="glass-btn px-3.5 py-1.5 text-xs"
               >
                 Thư viện ({realStats.totalDocuments})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('updates')}
+                className="glass-btn px-3.5 py-1.5 text-xs gap-1.5 font-bold text-amber-500 dark:text-amber-400"
+              >
+                <Bell className="w-3.5 h-3.5" />
+                <span>Cập nhật ({updatesList.length})</span>
               </button>
               <button
                 type="button"
