@@ -2074,15 +2074,15 @@ export default function App() {
         ===================================================================== */}
         <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 lg:px-8 pt-3 pb-2 pointer-events-none transition-all duration-300">
           <div
-            className={`max-w-7xl mx-auto alg-surface liquidgl-nav-lens px-3.5 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 pointer-events-auto ${
+            className={`max-w-7xl mx-auto alg-surface liquidgl-nav-lens px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2 lg:gap-3 transition-all duration-300 pointer-events-auto ${
               isScrolled
                 ? 'shadow-2xl !bg-white/40 dark:!bg-slate-900/55'
                 : ''
             }`}
             style={{ borderRadius: '9999px' }}
           >
-            {/* CỤM 1 (TRÁI): Logo & Tên MH HUB (Căn trái đều đặn) */}
-            <div className="flex-1 flex items-center justify-start min-w-0">
+            {/* CỤM 1 (TRÁI): Logo & Tên MH HUB (Cố định, không bị co dãn) */}
+            <div className="flex items-center shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -2090,9 +2090,9 @@ export default function App() {
                   resetFilters();
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none shrink-0"
+                className="flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none shrink-0"
               >
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-white/95 p-1.5 flex items-center justify-center shadow-lg border border-white/80 dark:border-white/40 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-white/95 p-1.5 flex items-center justify-center shadow-lg border border-white/80 dark:border-white/40 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
                   <img
                     src="/images/logo-transparent.png"
                     alt="MH HUB Logo"
@@ -2103,21 +2103,21 @@ export default function App() {
                   />
                 </div>
                 <div className="shrink-0 whitespace-nowrap">
-                  <div className="flex items-center gap-2">
-                    <span className="font-extrabold tracking-tight text-base sm:text-lg text-slate-950 dark:text-white drop-shadow-sm whitespace-nowrap">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-extrabold tracking-tight text-sm sm:text-base text-slate-950 dark:text-white drop-shadow-sm whitespace-nowrap">
                       MH HUB
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-900 dark:text-slate-200 hidden sm:block font-bold tracking-wider whitespace-nowrap">
+                  <p className="text-[10px] sm:text-[11px] text-slate-900 dark:text-slate-200 hidden sm:block font-bold tracking-wider whitespace-nowrap">
                     TRA CỨU TÀI LIỆU EPU
                   </p>
                 </div>
               </button>
             </div>
 
-            {/* CỤM 2 (GIỮA): Thanh điều hướng Desktop (Capsule Tabs) - CĂN CHÍNH GIỮA TUYỆT ĐỐI */}
+            {/* CỤM 2 (GIỮA): Thanh điều hướng Desktop (Capsule Tabs) - Ôm vừa vặn nội dung, không bao giờ tràn */}
             <nav
-              className="hidden lg:flex items-center justify-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-white/30 dark:bg-black/25 border border-white/60 dark:border-white/15 backdrop-blur-xl select-none shrink-0 mx-2"
+              className="hidden lg:flex items-center justify-center gap-1 xl:gap-1.5 p-1 rounded-full bg-white/30 dark:bg-black/25 border border-white/60 dark:border-white/15 backdrop-blur-xl select-none shrink-0"
               aria-label="Thanh điều hướng chính"
               onContextMenu={(e) => e.preventDefault()}
             >
@@ -2126,7 +2126,7 @@ export default function App() {
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 onClick={() => setActiveTab('library')}
-                className={`glass-btn px-3.5 sm:px-4 py-2 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 ${
+                className={`glass-btn px-3 sm:px-3.5 py-1.5 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 ${
                   activeTab === 'library' ? 'glass-btn-active' : ''
                 }`}
               >
@@ -2139,7 +2139,7 @@ export default function App() {
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 onClick={() => setActiveTab('favorites')}
-                className={`glass-btn px-3.5 sm:px-4 py-2 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 ${
+                className={`glass-btn px-3 sm:px-3.5 py-1.5 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 ${
                   activeTab === 'favorites' ? 'alg-btn-orange' : ''
                 }`}
               >
@@ -2152,7 +2152,7 @@ export default function App() {
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 onClick={() => setActiveTab('recent')}
-                className={`glass-btn px-3.5 sm:px-4 py-2 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 ${
+                className={`glass-btn px-3 sm:px-3.5 py-1.5 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 ${
                   activeTab === 'recent' ? 'glass-btn-active' : ''
                 }`}
               >
@@ -2167,7 +2167,7 @@ export default function App() {
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 onClick={toggleSupportDropdown}
-                className={`glass-btn px-3.5 py-2 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 transition-all duration-200 ${
+                className={`glass-btn px-3 sm:px-3.5 py-1.5 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 transition-all duration-200 ${
                   supportDropdownOpen
                     ? 'glass-btn-active ring-2 ring-[#007AFF]/60 shadow-md shadow-[#007AFF]/25 font-bold'
                     : 'hover:border-cyan-400/50'
@@ -2177,7 +2177,7 @@ export default function App() {
                 title="Hỗ trợ và Chia sẻ biểu mẫu, tài liệu EPU"
               >
                 <LifeBuoy className="w-3.5 h-3.5 text-[#0066CC] dark:text-cyan-300" />
-                <span>Hỗ trợ và Chia sẻ</span>
+                <span>Hỗ trợ & Chia sẻ</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-300 ${
                     supportDropdownOpen ? 'rotate-180 text-[#007AFF] dark:text-cyan-300' : 'text-slate-500'
@@ -2192,7 +2192,7 @@ export default function App() {
                 draggable={false}
                 onDragStart={(e) => e.preventDefault()}
                 onClick={() => setActiveTab('updates')}
-                className={`glass-btn px-3.5 py-2 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 transition-all duration-200 relative ${
+                className={`glass-btn px-3 sm:px-3.5 py-1.5 text-xs gap-1.5 select-none whitespace-nowrap shrink-0 transition-all duration-200 relative ${
                   activeTab === 'updates' ? 'glass-btn-active font-bold ring-2 ring-amber-400/60' : ''
                 }`}
                 title="Cập nhật thông tin & Thông báo hệ thống"
@@ -2210,18 +2210,18 @@ export default function App() {
               </button>
             </nav>
 
-            {/* CỤM 3 (PHẢI): Cụm nút công cụ chức năng (Căn phải tinh tế) */}
-            <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2 min-w-0">
+            {/* CỤM 3 (PHẢI): Cụm nút công cụ chức năng (Cố định, không bao giờ đè lên Tab bar) */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Nút Tìm nhanh */}
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
-                className="glass-btn gap-2 px-3.5 py-2 text-xs whitespace-nowrap shrink-0"
+                className="glass-btn gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs whitespace-nowrap shrink-0"
                 title="Mở tìm kiếm nhanh (Ctrl + K hoặc Cmd + K)"
               >
                 <Search className="w-3.5 h-3.5 text-[#0066CC] dark:text-cyan-300" />
-                <span className="hidden sm:inline">Tìm nhanh</span>
-                <kbd className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-white/60 dark:bg-black/40 rounded-full border border-white/70">
+                <span className="hidden xl:inline">Tìm nhanh</span>
+                <kbd className="hidden 2xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-white/60 dark:bg-black/40 rounded-full border border-white/70">
                   ⌘K
                 </kbd>
               </button>
@@ -2230,7 +2230,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setStudioModalOpen(true)}
-                className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg shrink-0 ${
+                className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg shrink-0 ${
                   studioModalOpen
                     ? 'bg-gradient-to-b from-[#0052CC] to-[#003B99] ring-2 ring-cyan-400 scale-95 shadow-cyan-500/30'
                     : 'bg-gradient-to-b from-[#1E88FF] via-[#006CE6] to-[#0050C8] hover:from-[#3395FF] hover:to-[#005AD9] hover:scale-105 active:scale-95 shadow-blue-500/40'
@@ -2238,7 +2238,7 @@ export default function App() {
                 title="LGS — Cài đặt hiệu ứng kính & Đổi màu kính"
                 aria-label="Mở LGS (Liquid Glass Settings & Đổi màu kính)"
               >
-                <Sliders className="w-5 h-5 text-white drop-shadow" />
+                <Sliders className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white drop-shadow" />
                 <span className="absolute -bottom-1 -right-0.5 px-1 py-0.2 rounded-full bg-slate-950/90 text-[8px] font-black text-cyan-300 border border-cyan-400/60 leading-none shadow">
                   LGS
                 </span>
@@ -2249,7 +2249,7 @@ export default function App() {
                 type="button"
                 onClick={() => loadLibraryData(true)}
                 disabled={isLoading}
-                className="glass-btn p-2.5 shrink-0"
+                className="glass-btn p-2 shrink-0"
                 title="Làm mới dữ liệu từ public/data/documents.json"
                 aria-label="Làm mới dữ liệu JSON"
               >
@@ -2268,7 +2268,7 @@ export default function App() {
                     'info'
                   );
                 }}
-                className="glass-btn p-2.5 shrink-0"
+                className="glass-btn p-2 shrink-0"
                 title={isDark ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối'}
                 aria-label="Đổi giao diện sáng tối"
               >
@@ -2279,14 +2279,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="glass-btn p-2.5 shrink-0 mobile-menu-trigger !hidden max-lg:!inline-flex"
+                className="glass-btn p-2 shrink-0 mobile-menu-trigger !hidden max-lg:!inline-flex"
                 aria-label="Mở menu điều hướng"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </div>
           </div>
-
           {/* Menu Điều Hướng Trên Điện Thoại */}
           {mobileMenuOpen && (
             <div className="lg:hidden max-w-7xl mx-auto mt-2 alg-surface liquidgl-menu-lens p-3 grid grid-cols-2 gap-2">
