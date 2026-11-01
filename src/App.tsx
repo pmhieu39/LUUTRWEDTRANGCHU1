@@ -54,6 +54,9 @@ import {
   Lock,
   Eye,
   Copy,
+  ChevronDown,
+  Share2,
+  LifeBuoy,
 } from 'lucide-react';
 import { LiquidGlassSettingsModal } from './components/LiquidGlassSettingsModal';
 import { PdfViewerModal } from './components/PdfViewerModal';
@@ -693,11 +696,14 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [previewPdfDoc, setPreviewPdfDoc] = useState<DocumentItem | null>(null);
+  const [supportDropdownOpen, setSupportDropdownOpen] = useState<boolean>(false);
+  const [mobileSupportOpen, setMobileSupportOpen] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const modalSearchInputRef = useRef<HTMLInputElement>(null);
   const catalogSectionRef = useRef<HTMLDivElement>(null);
+  const supportDropdownRef = useRef<HTMLDivElement>(null);
 
   // --- Hàm hiển thị Toast thông báo ---
   const addToast = useCallback((message: string, type: 'success' | 'info' | 'warning' = 'info') => {
@@ -780,11 +786,24 @@ export default function App() {
         if (playgroundOpen) setPlaygroundOpen(false);
         if (studioModalOpen) setStudioModalOpen(false);
         if (colorPickerOpen) setColorPickerOpen(false);
+        if (supportDropdownOpen) setSupportDropdownOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [commandPaletteOpen, playgroundOpen, studioModalOpen, colorPickerOpen]);
+  }, [commandPaletteOpen, playgroundOpen, studioModalOpen, colorPickerOpen, supportDropdownOpen]);
+
+  // Đóng dropdown Hỗ trợ và Chia sẻ khi click chuột ra ngoài
+  useEffect(() => {
+    if (!supportDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (supportDropdownRef.current && !supportDropdownRef.current.contains(e.target as Node)) {
+        setSupportDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [supportDropdownOpen]);
 
   useEffect(() => {
     if (commandPaletteOpen) {
@@ -1933,6 +1952,103 @@ export default function App() {
                 <span>Lịch sử mở ({historyList.length})</span>
               </button>
 
+              {/* Mục chính ở Tab Bar: HỖ TRỢ VÀ CHIA SẺ — Khi ấn vào sẽ trôi xuống 2 mục phụ */}
+              <div className="relative" ref={supportDropdownRef}>
+                <button
+                  type="button"
+                  draggable={false}
+                  onDragStart={(e) => e.preventDefault()}
+                  onClick={() => setSupportDropdownOpen((prev) => !prev)}
+                  className={`glass-btn px-3.5 py-2 text-xs gap-1.5 select-none transition-all duration-200 ${
+                    supportDropdownOpen
+                      ? 'glass-btn-active ring-2 ring-[#007AFF]/60 shadow-md shadow-[#007AFF]/25 font-bold'
+                      : 'hover:border-cyan-400/50'
+                  }`}
+                  aria-expanded={supportDropdownOpen}
+                  aria-haspopup="true"
+                  title="Hỗ trợ và Chia sẻ biểu mẫu, tài liệu EPU"
+                >
+                  <LifeBuoy className="w-3.5 h-3.5 text-[#0066CC] dark:text-cyan-300" />
+                  <span>Hỗ trợ và Chia sẻ</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                      supportDropdownOpen ? 'rotate-180 text-[#007AFF] dark:text-cyan-300' : 'text-slate-500'
+                    }`}
+                  />
+                </button>
+
+                {/* Dropdown Menu Trôi Xuống gồm 2 mục phụ */}
+                {supportDropdownOpen && (
+                  <div
+                    data-liquid-ignore="true"
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 p-2.5 rounded-2xl alg-surface backdrop-blur-2xl bg-white/95 dark:bg-slate-900/95 border border-white/80 dark:border-white/20 shadow-2xl shadow-blue-950/30 z-50 animate-in fade-in slide-in-from-top-3 duration-200 select-none"
+                    role="menu"
+                  >
+                    <div className="px-3 py-1.5 border-b border-white/60 dark:border-white/10 mb-2 flex items-center justify-between">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                        Hỗ trợ & Đóng góp EPU
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        Google Forms
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      {/* Mục phụ 1: Hỗ trợ */}
+                      <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLSdcWoDpw6jqc_y0xtUTyw3ql2yr-O8fn74F9uPpNTahciNZxw/viewform?usp=dialog"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setSupportDropdownOpen(false)}
+                        className="group flex items-center justify-between p-2.5 rounded-xl bg-white/40 dark:bg-white/5 hover:bg-[#007AFF]/15 dark:hover:bg-[#007AFF]/25 border border-white/60 dark:border-white/10 hover:border-[#007AFF]/40 transition-all duration-200 shadow-sm"
+                        role="menuitem"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 rounded-xl bg-blue-500/15 text-blue-600 dark:text-cyan-300 group-hover:scale-110 group-hover:bg-[#007AFF] group-hover:text-white transition-all">
+                            <LifeBuoy className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-[#007AFF] dark:group-hover:text-cyan-300 transition-colors">
+                              Hỗ trợ
+                            </div>
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+                              Gửi yêu cầu trợ giúp & giải đáp thắc mắc
+                            </div>
+                          </div>
+                        </div>
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#007AFF] dark:group-hover:text-cyan-300 transition-colors shrink-0" />
+                      </a>
+
+                      {/* Mục phụ 2: Chia sẻ */}
+                      <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLScYUtABENhAx_bXJ7dyRjOy0me4gN6890BPGrMukeOmAW-RzQ/viewform?usp=publish-editor"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setSupportDropdownOpen(false)}
+                        className="group flex items-center justify-between p-2.5 rounded-xl bg-white/40 dark:bg-white/5 hover:bg-emerald-500/15 dark:hover:bg-emerald-500/25 border border-white/60 dark:border-white/10 hover:border-emerald-500/40 transition-all duration-200 shadow-sm"
+                        role="menuitem"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                            <Share2 className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
+                              Chia sẻ
+                            </div>
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+                              Đóng góp đề thi, tài liệu & đề cương mới
+                            </div>
+                          </div>
+                        </div>
+                        <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 dark:group-hover:text-emerald-300 transition-colors shrink-0" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Huy hiệu khóa thanh tab cố định (Tab bar locked) */}
               <div
                 className="flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-white/50 dark:bg-black/35 rounded-full border border-white/50 dark:border-white/15 select-none cursor-default ml-0.5"
@@ -2073,6 +2189,62 @@ export default function App() {
                 <Clock className="w-4 h-4" />
                 Lịch sử mở ({historyList.length})
               </button>
+
+              {/* Mục chính: HỖ TRỢ VÀ CHIA SẺ trên Mobile */}
+              <div className="col-span-2 pt-1 border-t border-white/60 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setMobileSupportOpen((prev) => !prev)}
+                  className="w-full glass-btn p-2.5 text-xs gap-2 justify-between font-bold"
+                >
+                  <div className="flex items-center gap-2">
+                    <LifeBuoy className="w-4 h-4 text-[#0066CC] dark:text-cyan-300" />
+                    <span>Hỗ trợ và Chia sẻ</span>
+                  </div>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-300 ${
+                      mobileSupportOpen ? 'rotate-180 text-[#007AFF] dark:text-cyan-300' : 'text-slate-500'
+                    }`}
+                  />
+                </button>
+
+                {mobileSupportOpen && (
+                  <div className="mt-1.5 space-y-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <a
+                      href="https://docs.google.com/forms/d/e/1FAIpQLSdcWoDpw6jqc_y0xtUTyw3ql2yr-O8fn74F9uPpNTahciNZxw/viewform?usp=dialog"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="glass-btn alg-btn-blue p-2.5 text-xs gap-2 w-full justify-between"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <LifeBuoy className="w-4 h-4" />
+                        <div className="text-left">
+                          <div className="font-bold">1. Hỗ trợ</div>
+                          <div className="text-[10px] opacity-80 font-normal">Gửi yêu cầu trợ giúp & báo lỗi</div>
+                        </div>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                    </a>
+                    <a
+                      href="https://docs.google.com/forms/d/e/1FAIpQLScYUtABENhAx_bXJ7dyRjOy0me4gN6890BPGrMukeOmAW-RzQ/viewform?usp=publish-editor"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="glass-btn alg-btn-green p-2.5 text-xs gap-2 w-full justify-between"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Share2 className="w-4 h-4" />
+                        <div className="text-left">
+                          <div className="font-bold">2. Chia sẻ</div>
+                          <div className="text-[10px] opacity-80 font-normal">Đóng góp đề thi & tài liệu mới</div>
+                        </div>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                    </a>
+                  </div>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => {
