@@ -746,6 +746,26 @@ export default function App() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string>('');
+  const [currentTime, setCurrentTime] = useState<string>(() =>
+    new Date().toLocaleTimeString('vi-VN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    })
+  );
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(
+        new Date().toLocaleTimeString('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        })
+      );
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   // --- Trạng thái cá nhân hóa lưu trong LocalStorage (Mặc định Light Theme để nổi bật nền Liquid Glass xanh ngọc như mẫu) ---
   const [isDark, setIsDark] = useSafeLocalStorage<boolean>('kh_alg_theme_dark', false);
@@ -2629,8 +2649,8 @@ export default function App() {
             <section className="pt-6 pb-8 md:pt-9 md:pb-11">
               <div className="alg-surface p-6 sm:p-10 lg:p-14 relative overflow-hidden">
                 <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
-                  {/* Biểu tượng nhỏ cân đối + Nhãn phiên bản kỹ thuật phụ */}
-                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/60 dark:bg-white/10 border border-white/70 dark:border-white/15 backdrop-blur-md text-slate-800 dark:text-slate-200 text-xs font-semibold mb-5 shadow-sm">
+                  {/* Biểu tượng nhỏ cân đối + Đồng hồ thời gian thực */}
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/60 dark:bg-white/10 border border-white/70 dark:border-white/15 backdrop-blur-md text-slate-800 dark:text-slate-200 text-xs font-semibold mb-5 shadow-sm">
                     <div className="w-5 h-5 rounded-full bg-white dark:bg-white/95 p-0.5 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
                       <img
                         src="/images/logo-transparent.png"
@@ -2642,18 +2662,10 @@ export default function App() {
                       />
                     </div>
                     <span className="font-extrabold text-slate-950 dark:text-white">MH HUB</span>
-                    <span className="text-slate-500 dark:text-slate-400 font-bold">•</span>
+                    <span className="text-slate-400 dark:text-slate-500 font-bold">•</span>
                     <span className="text-[11px] font-mono font-bold text-slate-800 dark:text-slate-200">
-                      liquidGL v3.0 ({liquidStatus.backend})
+                      {currentTime}
                     </span>
-                    {lastUpdated && (
-                      <>
-                        <span className="text-slate-500 dark:text-slate-400 hidden sm:inline font-bold">•</span>
-                        <span className="text-[11px] font-mono font-bold text-slate-800 dark:text-slate-200 hidden sm:inline">
-                          JSON: {lastUpdated}
-                        </span>
-                      </>
-                    )}
                   </div>
 
                   {/* Tiêu đề chính cân đối, hiện đại, không ngắt chữ vụn vặt */}
