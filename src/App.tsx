@@ -887,13 +887,24 @@ export default function App() {
 
   // --- Hiệu ứng cuộn trang & Phím tắt Ctrl+K / Cmd+K ---
   useEffect(() => {
+    let scrollTimeout: number | undefined;
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 20);
       setShowBackToTop(y > 400);
+
+      document.body.classList.add('is-scrolling');
+      if (scrollTimeout) window.clearTimeout(scrollTimeout);
+      scrollTimeout = window.setTimeout(() => {
+        document.body.classList.remove('is-scrolling');
+      }, 150);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeout) window.clearTimeout(scrollTimeout);
+      document.body.classList.remove('is-scrolling');
+    };
   }, []);
 
   useEffect(() => {
@@ -1442,12 +1453,17 @@ export default function App() {
     studioTint,
   ]);
 
-  const depsKey = `${activeTab}-${selectedCategory}-${selectedTag}-${viewMode}-${filteredDocuments.length}-${mobileMenuOpen}-${commandPaletteOpen}-${colorPickerOpen}-${playgroundOpen}-${studioModalOpen}-${isDark}-${studioSettings.renderer}-${studioSettings.blurRadius}-${studioSettings.thickness}-${studioSettings.refractionFactor}`;
+  const depsKey = `${activeTab}-${selectedCategory}-${selectedTag}-${viewMode}-${mobileMenuOpen}-${commandPaletteOpen}-${colorPickerOpen}-${playgroundOpen}-${studioModalOpen}-${isDark}-${studioSettings.renderer}-${studioSettings.blurRadius}-${studioSettings.thickness}-${studioSettings.refractionFactor}`;
 
-  const { status: liquidStatus, reinitialize: reinitializeLiquidGL } = useLiquidGL(
+  const { status: liquidStatus, reinitialize: reinitializeLiquidGL, mountNewCards } = useLiquidGL(
     liquidRuntimeConfig,
     depsKey
   );
+
+  // Nạp thấu kính tăng cường cho các thẻ tài liệu mới từ Infinite Scroll mà không hủy thẻ cũ
+  useEffect(() => {
+    mountNewCards();
+  }, [filteredDocuments.length, mountNewCards]);
 
   const chromaSpread = ((studioSettings.dispersionGain / 50) * 3.5).toFixed(2);
   const refractGlow = Math.round(studioSettings.thickness * (studioSettings.refractionFactor / 1.4));
@@ -1554,11 +1570,9 @@ export default function App() {
           @keyframes iosCardFadeUp {
             from {
               opacity: 0;
-              transform: translate3d(0, 12px, 0) scale(0.99);
             }
             to {
               opacity: 1;
-              transform: translate3d(0, 0, 0) scale(1);
             }
           }
 

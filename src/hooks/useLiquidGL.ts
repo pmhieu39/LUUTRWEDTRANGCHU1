@@ -68,6 +68,7 @@ interface ExtendedWindow extends Window {
       device?: unknown;
       gl?: WebGLRenderingContext | WebGL2RenderingContext;
     };
+    render?: () => void;
   };
 }
 
@@ -106,17 +107,46 @@ function normalizeInstances(
 }
 
 /**
+ * Đồng bộ lệnh vẽ (render) cưỡng bức đến TOÀN BỘ các WebGL renderers đang hoạt động
+ * (Navbar, Filter, Cards - mỗi nhóm có zIndex và renderer riêng)
+ */
+function renderAllActiveLenses(instances: LiquidGLLensInstance[]) {
+  const rendered = new Set<unknown>();
+  instances.forEach((inst) => {
+    const r = (inst as unknown as { renderer?: { render?: () => void } })?.renderer;
+    if (r && typeof r.render === 'function' && !rendered.has(r)) {
+      rendered.add(r);
+      try {
+        r.render();
+      } catch {
+        // ignore
+      }
+    }
+  });
+  if (typeof window !== 'undefined') {
+    const win = window as ExtendedWindow;
+    if (win.__liquidGLRenderer__ && typeof win.__liquidGLRenderer__.render === 'function' && !rendered.has(win.__liquidGLRenderer__)) {
+      try {
+        win.__liquidGLRenderer__.render();
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
+/**
  * Hook quản lý vòng đời thực tế của thư viện `liquidGL` (naughtyduk/liquidGL) trong React.
  * - Khởi tạo theo đúng nhóm zIndex:
  *   + Navbar: zIndex: 40 (anchor trong sticky header)
- *   + Search: zIndex: 20
- *   + Filters: zIndex: 20 (dùng chung canvas với Search)
+ *   + Filters: zIndex: 20
  *   + Cards: zIndex: 15 (Document Cards & Featured Card, chung 1 shared canvas)
  *   + Menu: zIndex: 50 (Mobile menu, Drawer, Command Palette modal)
- * - Đăng ký phần tử nền động bằng `liquidGL.registerDynamic()`.
- * - Tự động đồng bộ cuộn mượt và render loop.
- * - Cập nhật sắc độ kính tại runtime qua `lens.setTint()` mà không cần khởi tạo lại canvas.
- * - Dọn dẹp triệt để từng lens bằng `lens.destroy()` khi unmount hoặc thay đổi danh sách phần tử (an toàn với React StrictMode).
+ * - Tối ưu 100% khi vuốt cuộn và Infinite Scroll:
+ *   + shadow: false (loại bỏ hoàn toàn bóng ma WebGL, dùng CSS box-shadow thuần)
+ *   + frost: 0 (loại bỏ hoàn toàn sương mù mờ đục quanh viền)
+ *   + tilt: false (ngăn chặn méo hình/kéo lệch ảnh khi chạm vuốt)
+ *   + mountNewCards (nạp lũy tiến thẻ mới mà không hủy thẻ cũ)
  */
 export function useLiquidGL(
   config: LiquidGLRuntimeConfig,
@@ -124,6 +154,7 @@ export function useLiquidGL(
 ): {
   status: LiquidGLStatus;
   reinitialize: () => void;
+  mountNewCards: () => void;
 } {
   const instancesRef = useRef<LiquidGLLensInstance[]>([]);
   const [reloadTick, setReloadTick] = useState(0);
@@ -146,6 +177,11 @@ export function useLiquidGL(
       });
       instancesRef.current = [];
     }
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('[data-liquid-mounted]').forEach((el) => {
+        el.removeAttribute('data-liquid-mounted');
+      });
+    }
   }, []);
 
   // Cập nhật tint thời gian thực bằng API chính thức `lens.setTint()` mà không cần tạo lại canvas GPU
@@ -163,6 +199,24 @@ export function useLiquidGL(
     }
   }, [config.tint]);
 
+  // Đồng bộ tức thời chuyển động cuộn cho TOÀN BỘ các thấu kính WebGL (Navbar, Filter, Cards)
+  useEffect(() => {
+    let ticking = false;
+    const handleScrollSync = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          renderAllActiveLenses(instancesRef.current);
+        });
+      }
+    };
+    window.addEventListener('scroll', handleScrollSync, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScrollSync);
+    };
+  }, []);
+
   useEffect(() => {
     let isCancelled = false;
     const prefersReducedMotion =
@@ -172,7 +226,7 @@ export function useLiquidGL(
 
     const detectedBackend = detectAvailableBackend(config.engine);
     const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
-    const effectiveResolution = isMobileViewport ? Math.min(config.resolution, 1.5) : config.resolution;
+    const effectiveResolution = isMobileViewport ? 1.0 : Math.min(config.resolution, 1.4);
 
     // Debounce ngắn (100ms) để DOM React commit xong layout
     const initTimer = window.setTimeout(() => {
@@ -210,13 +264,13 @@ export function useLiquidGL(
             resolution: effectiveResolution,
             zIndex: 40,
             content: false,
-            refraction: Math.min(0.08, config.refraction * 1.2),
-            aberration: config.aberration,
+            refraction: Math.min(0.06, config.refraction),
+            aberration: 0,
             bevelDepth: config.bevelDepth,
             bevelWidth: config.bevelWidth,
-            frost: config.frost,
-            shadow: config.shadow,
-            specular: !prefersReducedMotion && config.specular,
+            frost: 0,
+            shadow: false,
+            specular: false,
             reveal: 'none',
             tilt: false,
             draggable: false,
@@ -236,12 +290,12 @@ export function useLiquidGL(
             resolution: effectiveResolution,
             zIndex: 20,
             content: false,
-            refraction: Math.min(0.065, config.refraction * 0.95),
+            refraction: Math.min(0.05, config.refraction * 0.85),
             aberration: 0,
-            bevelDepth: Math.min(0.035, config.bevelDepth * 0.45),
-            bevelWidth: Math.min(0.08, config.bevelWidth * 0.5),
-            frost: Math.max(0.15, config.frost * 0.6),
-            shadow: config.shadow,
+            bevelDepth: Math.min(0.03, config.bevelDepth * 0.4),
+            bevelWidth: Math.min(0.07, config.bevelWidth * 0.45),
+            frost: 0,
+            shadow: false,
             specular: false,
             reveal: 'none',
             tilt: false,
@@ -262,23 +316,25 @@ export function useLiquidGL(
             resolution: effectiveResolution,
             zIndex: 15,
             content: false,
-            refraction: Math.min(0.06, config.refraction * 0.9),
-            aberration: 0,
+            refraction: Math.min(0.045, config.refraction * 0.75),
+            aberration: 0, // Triệt tiêu viền màu cầu vồng mép kính
             bevelDepth: Math.min(0.03, config.bevelDepth * 0.4),
             bevelWidth: Math.min(0.07, config.bevelWidth * 0.45),
-            frost: Math.max(0.12, config.frost * 0.55),
-            shadow: config.shadow,
-            specular: false, // Tắt specular highlight giả lập trên thẻ tài liệu để loại bỏ hoàn toàn đốm trắng chói
+            frost: 0, // TRIỆT TIÊU 100% bóng mờ/sương mờ đục
+            shadow: false, // TRIỆT TIÊU 100% bóng ma do WebGL sinh ra (dùng CSS box-shadow thuần)
+            specular: false, // Tắt specular highlight giả lập để loại bỏ đốm trắng chói trôi khi cuộn
             reveal: 'none',
-            tilt: !prefersReducedMotion && config.tilt,
-            tiltFactor: Math.min(config.tiltFactor, 3),
-            tiltEase: 400,
+            tilt: false, // TẮT tilt trên thẻ để vuốt ngón tay không bị vênh/kéo 3D lệch ảnh
             draggable: false,
             interaction: 'none',
             magnify: 1,
             tint: config.tint,
           });
-          createdInstances.push(...normalizeInstances(cardRes));
+          const mountedCards = normalizeInstances(cardRes);
+          document.querySelectorAll('.liquidgl-card-lens').forEach((el) => {
+            el.setAttribute('data-liquid-mounted', '1');
+          });
+          createdInstances.push(...mountedCards);
         }
 
         // Nhóm 5: Menu / Drawer / Command Palette (Overlay Surfaces, zIndex: 50)
@@ -291,12 +347,12 @@ export function useLiquidGL(
             zIndex: 50,
             content: false,
             refraction: config.refraction,
-            aberration: config.aberration,
+            aberration: 0,
             bevelDepth: config.bevelDepth,
             bevelWidth: config.bevelWidth,
-            frost: Math.max(0.5, config.frost),
-            shadow: true,
-            specular: true,
+            frost: 0,
+            shadow: false,
+            specular: false,
             reveal: 'none',
             tilt: false,
             draggable: false,
@@ -367,9 +423,73 @@ export function useLiquidGL(
     destroyAllLenses,
   ]);
 
+  // Nạp thấu kính tăng cường (incremental) cho các thẻ tài liệu mới từ Infinite Scroll mà không hủy thẻ cũ
+  const mountNewCards = useCallback(() => {
+    const callable = resolveCallable();
+    if (!callable) return;
+
+    const unmountedCards = document.querySelectorAll(
+      '.liquidgl-card-lens:not([data-liquid-mounted])'
+    );
+    if (unmountedCards.length === 0) return;
+
+    const snapshotSelector = document.querySelector('#liquidgl-wallpaper-stage')
+      ? '#liquidgl-wallpaper-stage'
+      : 'body';
+
+    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
+    const effectiveResolution = isMobileViewport ? 1.0 : Math.min(config.resolution, 1.35);
+
+    try {
+      const cardRes = callable({
+        engine: config.engine,
+        snapshot: snapshotSelector,
+        target: '.liquidgl-card-lens:not([data-liquid-mounted])',
+        resolution: effectiveResolution,
+        zIndex: 15,
+        content: false,
+        refraction: Math.min(0.045, config.refraction * 0.75),
+        aberration: 0,
+        bevelDepth: Math.min(0.03, config.bevelDepth * 0.4),
+        bevelWidth: Math.min(0.07, config.bevelWidth * 0.45),
+        frost: 0, // Kính quang học trong suốt 100%, không bóng mờ
+        shadow: false, // Dùng CSS box-shadow thuần, không sinh thêm DOM shadow
+        specular: false,
+        reveal: 'none',
+        tilt: false,
+        draggable: false,
+        interaction: 'none',
+        magnify: 1,
+        tint: config.tint,
+      });
+
+      const newInstances = normalizeInstances(cardRes);
+      unmountedCards.forEach((el) => {
+        el.setAttribute('data-liquid-mounted', '1');
+        (el as HTMLElement).style.pointerEvents = 'auto';
+        (el as HTMLElement).style.opacity = '1';
+      });
+
+      instancesRef.current.push(...newInstances);
+      setStatus((prev) => ({
+        ...prev,
+        activeLenses: instancesRef.current.length,
+      }));
+    } catch (e) {
+      console.warn('Incremental lens mount notice:', e);
+    }
+  }, [
+    config.engine,
+    config.resolution,
+    config.refraction,
+    config.bevelDepth,
+    config.bevelWidth,
+    config.tint,
+  ]);
+
   const reinitialize = useCallback(() => {
     setReloadTick((t) => t + 1);
   }, []);
 
-  return { status, reinitialize };
+  return { status, reinitialize, mountNewCards };
 }
