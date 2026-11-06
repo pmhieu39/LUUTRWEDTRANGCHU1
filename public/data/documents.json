@@ -1,7 +1,7 @@
 [
   {
     "id": "kinh-te-chinh-tri-epu",
-    "title": "Kinh Tế Chính Trị EPU — Học, Học Nữa, Học Mãi",
+    "title": "Kinh Tế Chính Trị EPU",
     "description": "Nền tảng ôn thi & luyện trắc nghiệm Kinh tế chính trị Mác - Lênin dành riêng cho sinh viên EPU: tổng quan kiến thức, ôn tập từng câu, luyện tập tùy chỉnh và thi thử mô phỏng.",
     "url": "https://kinhtechinhtri1.mh39.workers.dev/",
     "category": "de-thi",
@@ -19,7 +19,7 @@
   },
   {
     "id": "chu-nghia-xa-hoi-epu",
-    "title": "CHỦ NGHĨA XÃ HỘI EPU — Môn Chủ Nghĩa Xã Hội Khoa Học EPU",
+    "title": "CHỦ NGHĨA XÃ HỘI EPU ",
     "description": "Hệ thống ôn tập và luyện thi môn Chủ nghĩa xã hội khoa học dành cho sinh viên EPU: học thông minh, ôn thi hiệu quả, ngân hàng câu hỏi và thi thử trắc nghiệm mô phỏng.",
     "url": "https://chunghiaxahoi1.mh39.workers.dev/",
     "category": "de-thi",
@@ -37,7 +37,7 @@
   },
   {
     "id": "triet-hoc-epu",
-    "title": "TRIẾT HỌC MÁC - LÊNIN EPU — Môn Triết Học EPU",
+    "title": "TRIẾT HỌC MÁC - LÊNIN EPU ",
     "description": "Nền tảng ôn tập và thi thử trắc nghiệm thông minh môn Triết học Mác - Lênin dành cho sinh viên EPU: ngân hàng 450 câu hỏi chuẩn 3 chương, flashcard ghi nhớ, luyện tập và thi thử mô phỏng.",
     "url": "https://trietepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -55,7 +55,7 @@
   },
   {
     "id": "qldh-kn-epu",
-    "title": "QUẢN LÍ ĐIỀU HÀNH VÀ KHỞI NGHIỆP EPU — Môn QLĐH & KN EPU",
+    "title": "QUẢN LÍ ĐIỀU HÀNH VÀ KHỞI NGHIỆP EPU",
     "description": "Hệ thống ôn tập và luyện thi môn Quản lí điều hành và khởi nghiệp dành cho sinh viên EPU: ngân hàng 146 câu hỏi đề cương, 8 chế độ học tập, flashcard và thi thử trắc nghiệm mô phỏng.",
     "url": "https://qldh-knepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -73,7 +73,7 @@
   },
   {
     "id": "phap-luat-dai-cuong-epu",
-    "title": "PHÁP LUẬT ĐẠI CƯƠNG EPU — Môn Pháp Luật Đại Cương EPU",
+    "title": "PHÁP LUẬT ĐẠI CƯƠNG EPU ",
     "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Pháp luật đại cương dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
     "url": "https://pldcepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -91,7 +91,7 @@
   },
   {
     "id": "vat-ly-dai-cuong-epu",
-    "title": "VẬT LÝ ĐẠI CƯƠNG EPU — Môn Vật Lý Đại Cương EPU",
+    "title": "VẬT LÝ ĐẠI CƯƠNG EPU",
     "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Vật lý đại cương dành cho sinh viên EPU: ngân hàng 362 câu gốc chuẩn 10 chương, công thức KaTeX sắc nét, luyện thi thông minh và thi thử trực tuyến.",
     "url": "https://vatlyepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -109,7 +109,7 @@
   },
   {
     "id": "ky-thuat-an-toan-epu",
-    "title": "KỸ THUẬT AN TOÀN EPU — Môn Kỹ Thuật An Toàn EPU",
+    "title": "KỸ THUẬT AN TOÀN EPU",
     "description": "Hệ thống ôn tập và luyện thi trắc nghiệm môn Kỹ thuật an toàn dành cho sinh viên EPU: ngân hàng 276 câu hỏi chuẩn hóa từ 37 trang PDF gốc, công thức KaTeX, giải bài tập AI và thi thử trực tuyến.",
     "url": "https://kythuatantoan1.mh39.workers.dev/",
     "category": "de-thi",
@@ -127,7 +127,7 @@
   },
   {
     "id": "co-ky-thuat-epu",
-    "title": "CƠ KỸ THUẬT EPU — Môn Cơ Kỹ Thuật EPU ",
+    "title": "CƠ KỸ THUẬT EPU",
     "description": "Nền tảng học tập và ôn thi môn Cơ kỹ thuật dành cho sinh viên EPU: ngân hàng 277 câu hỏi có 100% lời giải chi tiết, công thức KaTeX sắc nét, flashcard và thi thử trắc nghiệm mô phỏng.",
     "url": "https://cokythuatepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -145,7 +145,7 @@
   },
   {
     "id": "hoa-hoc-epu",
-    "title": "HÓA HỌC EPU — Đại Cương Về Hóa Học Trong KHVL",
+    "title": "HÓA HỌC EPU",
     "description": "Nền tảng học tập & ôn thi trắc nghiệm môn Hóa học dành cho sinh viên EPU: ngân hàng 202 câu hỏi chuẩn hóa, công thức KaTeX, luyện thi thông minh, Pomodoro tập trung và thi thử trực tuyến.",
     "url": "https://hoahocepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -163,7 +163,7 @@
   },
   {
     "id": "tu-tuong-ho-chi-minh-epu",
-    "title": "TƯ TƯỞNG HỒ CHÍ MINH EPU — Môn Tư Tưởng Hồ Chí Minh EPU",
+    "title": "TƯ TƯỞNG HỒ CHÍ MINH EPU ",
     "description": "Nền tảng ôn tập và thi thử trắc nghiệm môn Tư tưởng Hồ Chí Minh dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết các chương, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
     "url": "https://tutuonghochiminh1.mh39.workers.dev/",
     "category": "de-thi",
@@ -181,7 +181,7 @@
   },
   {
     "id": "lich-su-dang-epu",
-    "title": "LỊCH SỬ ĐẢNG EPU — Môn Lịch Sử Đảng Cộng Sản Việt Nam EPU",
+    "title": "Lịch Sử Đảng Cộng Sản Việt Nam EPU",
     "description": "Hệ thống ôn tập và khảo thí môn Lịch sử Đảng Cộng sản Việt Nam dành cho sinh viên EPU: tổng hợp kiến thức lý thuyết các giai đoạn lịch sử, ngân hàng câu hỏi ôn tập, luyện thi thông minh và thi thử trực tuyến.",
     "url": "https://lichsudangepu1.mh39.workers.dev/",
     "category": "de-thi",
@@ -199,7 +199,7 @@
   },
   {
     "id": "mo-phong-mach-dien-epu",
-    "title": "MÔ PHỎNG MẠCH ĐIỆN TOÀN DIỆN — MH Simulator EPU",
+    "title": "MÔ PHỎNG MẠCH ĐIỆN ",
     "description": "Công cụ mô phỏng mạch điện toàn diện thời gian thực dành cho sinh viên EPU: hỗ trợ 13 nhóm linh kiện (nguồn AC/DC, RLC, diode, transistor, op-amp, IC 555, cổng logic), hiển thị điện áp & dòng điện trực quan (HUD V&I), máy hiện sóng Oscilloscope và hỗ trợ lưu/mở file mạch JSON.",
     "url": "https://linhkienmach1.mh39.workers.dev/",
     "category": "cong-cu",
@@ -217,7 +217,7 @@
   },
   {
     "id": "dap-an-toan-1-epu",
-    "title": "ĐÁP ÁN VÀ ĐỀ CƯƠNG TOÁN CAO CẤP 1 EPU",
+    "title": "ĐỀ CƯƠNG TOÁN CAO CẤP 1 EPU",
     "description": "File PDF đáp án và hướng dẫn giải bài tập Toán cao cấp 1 Đại học Điện Lực. Hỗ trợ xem trực tiếp trên Chrome hoặc nhúng iframe mượt mà.",
     "url": "/documents/dap-an.pdf",
     "category": "dai-cuong",
@@ -239,7 +239,7 @@
   },
   {
     "id": "50-de-thi-toan-cao-cap-1-epu",
-    "title": "50 ĐỀ THI TOÁN CAO CẤP 1 EPU — Bộ Môn Toán Khoa KHTN",
+    "title": "50 ĐỀ THI TOÁN CAO CẤP 1 EPU ",
     "description": "Tập hợp 50 đề thi kiểm tra điều kiện môn Toán cao cấp 1 Đại học Điện Lực (60 phút/đề) gồm đầy đủ dạng bài: Ma trận, Định thức, Dạng toàn phương, Ánh xạ tuyến tính, Hệ phương trình Gauss, Số phức và Ứng dụng kinh tế.",
     "url": "/documents/50-de-thi-toan-cao-cap-1.pdf",
     "category": "dai-cuong",
@@ -283,7 +283,7 @@
   },
   {
     "id": "100-de-thi-toan-cao-cap-2-epu",
-    "title": "100 ĐỀ THI TOÁN CAO CẤP 2 EPU — Bộ Môn Toán Khoa KHTN",
+    "title": "100 ĐỀ THI TOÁN CAO CẤP 2 EPU ",
     "description": "Bộ sưu tập 100 đề thi kiểm tra điều kiện môn Toán cao cấp 2 hệ Đại học trường Đại học Điện Lực (60 phút/đề) bao gồm các dạng bài: Cực trị hàm nhiều biến, Phương trình vi phân, Tích phân đường loại 1 & 2, Tích phân kép, Chuỗi số, Chuỗi lũy thừa và Ứng dụng thực tế.",
     "url": "/documents/100-de-thi-toan-cao-cap-2.pdf",
     "category": "dai-cuong",
@@ -305,7 +305,7 @@
   },
   {
     "id": "bai-tap-ve-ky-thuat-1-epu",
-    "title": "BÀI TẬP VẼ KỸ THUẬT 1 EPU — Bộ Môn Công Nghệ Chế Tạo Máy",
+    "title": "BÀI TẬP VẼ KỸ THUẬT 1 EPU ",
     "description": "Sách bài tập Vẽ kỹ thuật 1 lưu hành nội bộ Đại học Điện Lực (56 trang) gồm: Tiêu chuẩn bản vẽ TCVN, tuyển tập bài tập thực hành vẽ 3 hình chiếu vuông góc, dựng hình chiếu trục đo và hướng dẫn làm bài tập lớn khổ A3.",
     "url": "/documents/bai-tap-ve-ky-thuat-1.pdf",
     "category": "dai-cuong",
@@ -327,7 +327,7 @@
   },
   {
     "id": "bai-giang-ve-ky-thuat-ppt-epu",
-    "title": "BÀI GIẢNG VẼ KỸ THUẬT 1 EPU — Slide Thuyết Trình & Bài Giảng Điện Tử",
+    "title": "BÀI GIẢNG VẼ KỸ THUẬT 1 EPU",
     "description": "Bộ slide bài giảng điện tử môn Vẽ kỹ thuật 1 Đại học Điện Lực (15.2 MB) đầy đủ nội dung: Tiêu chuẩn bản vẽ, các phép chiếu & hình chiếu thẳng góc, hình chiếu trục đo, hình cắt - mặt cắt và bản vẽ chi tiết máy.",
     "url": "/documents/bai-giang-ve-ky-thuat.ppt",
     "category": "bai-giang",
@@ -348,7 +348,7 @@
   },
   {
     "id": "100-de-thi-xac-suat-thong-ke-epu",
-    "title": "100 ĐỀ THI XÁC SUẤT THỐNG KÊ EPU — Bộ Môn Toán Khoa KHTN",
+    "title": "100 ĐỀ THI XÁC SUẤT THỐNG KÊ EPU",
     "description": "Bộ 100 đề kiểm tra điều kiện môn Xác suất thống kê hệ Đại học trường Đại học Điện Lực (60 phút/đề) bao gồm các dạng bài: Biến ngẫu nhiên, Bảng phân phối xác suất, Ước lượng khoảng tin cậy đối xứng, Kiểm định giả thuyết thống kê và Bài toán thực tế.",
     "url": "/documents/100-de-thi-xac-suat-thong-ke.pdf",
     "category": "dai-cuong",
@@ -370,7 +370,7 @@
   },
   {
     "id": "bai-tap-xac-suat-thong-ke-epu",
-    "title": "BÀI TẬP XÁC SUẤT THỐNG KÊ EPU (2023 - 2024) — Lý Thuyết & Bài Tập",
+    "title": "BÀI TẬP XÁC SUẤT THỐNG KÊ EPU",
     "description": "Tài liệu bài tập lý thuyết Xác suất và Thống kê toán Đại học Điện Lực (23 trang) gồm: Biến cố ngẫu nhiên & xác suất (cổ điển, Bernoulli, Bayes), Quy luật phân phối xác suất, Ước lượng khoảng, Kiểm định giả thuyết và Đầy đủ bảng tra phụ lục Gauss, Laplace, Student.",
     "url": "/documents/bai-tap-xac-suat-thong-ke.pdf",
     "category": "dai-cuong",
