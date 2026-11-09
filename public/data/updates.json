@@ -1,5 +1,26 @@
 [
   {
+    "id": "update-mh-driver",
+    "title": "Bổ sung công cụ \"MH DRIVER — Tải File Google Drive Không Giới Hạn\"",
+    "description": "Bổ sung tiện ích MH DRIVER vào danh mục \"Công cụ học tập\" (mục số 21 trong thư viện). Công cụ hỗ trợ sinh viên EPU tải file Google Drive bị lỗi giới hạn lượt tải trong ngày siêu nhanh, tốc độ tối đa băng thông, hoàn toàn miễn phí và không cần đăng nhập.",
+    "timestamp": "03:50 — 10/11/2026",
+    "date": "10/11/2026",
+    "time": "03:50",
+    "type": "tool",
+    "badge": "Tiện ích mới",
+    "badgeColor": "emerald",
+    "icon": "hard-drive",
+    "link": "https://driver-trangchutl.pages.dev/",
+    "linkText": "Trải nghiệm MH DRIVER",
+    "highlights": [
+      "Tích hợp tiện ích MH DRIVER vào danh mục 'Công cụ học tập' (cong-cu).",
+      "Vượt lỗi 'Đã vượt quá giới hạn tải xuống đối với tệp này' của Google Drive trong ngày.",
+      "Tải file dung lượng lớn, giáo trình, tài liệu ôn thi với tốc độ đường truyền tối đa.",
+      "Hoàn toàn miễn phí, không yêu cầu đăng nhập tài khoản cá nhân hay cài đặt phần mềm."
+    ],
+    "isNew": true
+  },
+  {
     "id": "update-ho-tro-chia-se",
     "title": "Thêm mục chính \"Hỗ trợ và Chia sẻ\" trên thanh Tab Bar",
     "description": "Tích hợp mục điều hướng \"Hỗ trợ và Chia sẻ\" trên thanh Tab Bar với menu kính lỏng Liquid Glass trôi xuống độc lập, cung cấp 2 biểu mẫu trực tuyến Google Forms: \"Hỗ trợ\" (gửi yêu cầu trợ giúp, phản hồi lỗi học liệu) và \"Chia sẻ\" (đóng góp tài liệu, đề thi & đề cương hữu ích cho sinh viên EPU).",

@@ -27,6 +27,7 @@ import {
   Landmark,
   Flag,
   CircuitBoard,
+  HardDrive,
 } from 'lucide-react';
 import { BRAND_ICONS } from '../data/brandIcons';
 
@@ -58,6 +59,7 @@ const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
   'landmark': Landmark,
   'flag': Flag,
   'circuit-board': CircuitBoard,
+  'hard-drive': HardDrive,
 };
 
 interface DynamicIconProps {

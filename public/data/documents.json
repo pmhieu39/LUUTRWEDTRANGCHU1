@@ -389,5 +389,24 @@
     "active": true,
     "order": 20,
     "addedAt": "2026-10-29"
+  },
+  {
+    "id": "mh-driver-epu",
+    "title": "MH DRIVER - Tải File Google Drive Không Giới Hạn",
+    "description": "Tiện ích hỗ trợ sinh viên EPU tải file Google Drive bị lỗi giới hạn lượt tải trong ngày siêu nhanh. Tốc độ tối đa, hoàn toàn miễn phí và không cần đăng nhập.",
+    "url": "https://driver-trangchutl.pages.dev/",
+    "category": "cong-cu",
+    "tags": [
+      "Công cụ",
+      "Tiện ích",
+      "Google Drive",
+      "EPU"
+    ],
+    "icon": "hard-drive",
+    "featured": true,
+    "isNew": true,
+    "active": true,
+    "order": 21,
+    "addedAt": "2026-11-10"
   }
 ]
