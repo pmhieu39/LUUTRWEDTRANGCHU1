@@ -189,6 +189,29 @@ export interface UpdateItem {
 
 const DEFAULT_UPDATES: UpdateItem[] = [
   {
+    id: 'update-azota-vat-ly-triet',
+    title: 'Bổ sung bộ đề thi Azota: "AZOTA VẬT LÝ FULL" & "TRIẾT EPU FULL AZOTA"',
+    description: 'Cập nhật 2 bộ đề thi trắc nghiệm trực tuyến chất lượng cao trên nền tảng Azota dành riêng cho sinh viên EPU: AZOTA VẬT LÝ FULL (ngân hàng câu hỏi Vật lý đại cương) và TRIẾT EPU FULL AZOTA (ngân hàng câu hỏi Triết học Mác - Lênin).',
+    timestamp: '23:30 — 19/11/2026',
+    date: '19/11/2026',
+    time: '23:30',
+    type: 'document',
+    badge: 'Đề thi Azota',
+    badgeColor: 'amber',
+    icon: 'azota',
+    link: 'https://azota.vn/de-thi/szag93',
+    linkText: 'Làm đề Vật Lý trên Azota',
+    secondaryLink: 'https://azota.vn/de-thi/nn4etf',
+    secondaryLinkText: 'Làm đề Triết EPU trên Azota',
+    highlights: [
+      "Bổ sung đề thi 'AZOTA VẬT LÝ FULL' (ngân hàng câu hỏi Vật lý đại cương EPU) trên nền tảng Azota.",
+      "Bổ sung đề thi 'TRIẾT EPU FULL AZOTA' (ngân hàng câu hỏi Triết học Mác - Lênin EPU) trên nền tảng Azota.",
+      "Kích hoạt danh mục 'Azota' trên website với các bộ đề thi thử trực tuyến tương tác cao.",
+      "Làm bài thi thử, bấm giờ làm bài và nhận kết quả chấm điểm chi tiết tức thì."
+    ],
+    isNew: true
+  },
+  {
     id: 'update-mh-driver',
     title: 'Bổ sung công cụ "MH DRIVER — Tải File Google Drive Không Giới Hạn"',
     description: 'Bổ sung tiện ích MH DRIVER vào danh mục "Công cụ học tập" (mục số 21 trong thư viện). Công cụ hỗ trợ sinh viên EPU tải file Google Drive bị lỗi giới hạn lượt tải trong ngày siêu nhanh, tốc độ tối đa băng thông, hoàn toàn miễn phí và không cần đăng nhập.',
@@ -2623,6 +2646,8 @@ export default function App() {
                           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
                           : item.badgeColor === 'purple'
                           ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30'
+                          : item.badgeColor === 'amber'
+                          ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
                           : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                       }`}
                     >
@@ -2640,7 +2665,7 @@ export default function App() {
                     {item.description}
                   </p>
                   {item.link && (
-                    <div className="mt-2 pt-2 border-t border-white/40 dark:border-white/10 flex items-center justify-between">
+                    <div className="mt-2 pt-2 border-t border-white/40 dark:border-white/10 flex flex-wrap items-center justify-between gap-1.5">
                       <a
                         href={item.link}
                         target="_blank"
@@ -2651,6 +2676,18 @@ export default function App() {
                         <span>{item.linkText || 'Xem liên kết'}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
+                      {item.secondaryLink && (
+                        <a
+                          href={item.secondaryLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setNotificationDropdownOpen(false)}
+                          className="text-[11px] font-bold text-amber-600 dark:text-amber-300 hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>{item.secondaryLinkText || 'Liên kết 2'}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
@@ -3888,6 +3925,8 @@ export default function App() {
                                 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
                                 : update.badgeColor === 'purple'
                                 ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30'
+                                : update.badgeColor === 'amber'
+                                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
                                 : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                             }`}
                           >

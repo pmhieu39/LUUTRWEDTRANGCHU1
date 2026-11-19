@@ -1,5 +1,28 @@
 [
   {
+    "id": "update-azota-vat-ly-triet",
+    "title": "Bổ sung bộ đề thi Azota: \"AZOTA VẬT LÝ FULL\" & \"TRIẾT EPU FULL AZOTA\"",
+    "description": "Cập nhật 2 bộ đề thi trắc nghiệm trực tuyến chất lượng cao trên nền tảng Azota dành riêng cho sinh viên EPU: AZOTA VẬT LÝ FULL (ngân hàng câu hỏi Vật lý đại cương) và TRIẾT EPU FULL AZOTA (ngân hàng câu hỏi Triết học Mác - Lênin).",
+    "timestamp": "23:30 — 19/11/2026",
+    "date": "19/11/2026",
+    "time": "23:30",
+    "type": "document",
+    "badge": "Đề thi Azota",
+    "badgeColor": "amber",
+    "icon": "azota",
+    "link": "https://azota.vn/de-thi/szag93",
+    "linkText": "Làm đề Vật Lý trên Azota",
+    "secondaryLink": "https://azota.vn/de-thi/nn4etf",
+    "secondaryLinkText": "Làm đề Triết EPU trên Azota",
+    "highlights": [
+      "Bổ sung đề thi 'AZOTA VẬT LÝ FULL' (ngân hàng câu hỏi Vật lý đại cương EPU) trên nền tảng Azota.",
+      "Bổ sung đề thi 'TRIẾT EPU FULL AZOTA' (ngân hàng câu hỏi Triết học Mác - Lênin EPU) trên nền tảng Azota.",
+      "Kích hoạt danh mục 'Azota' trên website với các bộ đề thi thử trực tuyến tương tác cao.",
+      "Làm bài thi thử, bấm giờ làm bài và nhận kết quả chấm điểm chi tiết tức thì."
+    ],
+    "isNew": true
+  },
+  {
     "id": "update-mh-driver",
     "title": "Bổ sung công cụ \"MH DRIVER — Tải File Google Drive Không Giới Hạn\"",
     "description": "Bổ sung tiện ích MH DRIVER vào danh mục \"Công cụ học tập\" (mục số 21 trong thư viện). Công cụ hỗ trợ sinh viên EPU tải file Google Drive bị lỗi giới hạn lượt tải trong ngày siêu nhanh, tốc độ tối đa băng thông, hoàn toàn miễn phí và không cần đăng nhập.",

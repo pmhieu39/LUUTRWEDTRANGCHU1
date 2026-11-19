@@ -408,5 +408,45 @@
         "active":  true,
         "order":  21,
         "addedAt":  "2026-11-10"
+    },
+    {
+        "id": "azota-vat-ly-full",
+        "title": "AZOTA VẬT LÝ FULL",
+        "description": "Ngân hàng đề thi và câu hỏi ôn tập trắc nghiệm toàn diện môn Vật lý đại cương EPU trên nền tảng Azota: đầy đủ các dạng bài, làm đề trực tuyến, bấm giờ thi thử và chấm điểm tức thì.",
+        "url": "https://azota.vn/de-thi/szag93",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Vật lý",
+            "đại cương",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 22,
+        "addedAt": "2026-11-19"
+    },
+    {
+        "id": "triet-epu-full-azota",
+        "title": "TRIẾT EPU FULL AZOTA",
+        "description": "Ngân hàng câu hỏi trắc nghiệm ôn tập toàn diện môn Triết học Mác - Lênin EPU trọn bộ trên nền tảng Azota: ôn luyện trực tuyến, kiểm tra kiến thức và thi thử trắc nghiệm mô phỏng.",
+        "url": "https://azota.vn/de-thi/nn4etf",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Triết học",
+            "đại cương",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 23,
+        "addedAt": "2026-11-19"
     }
 ]
