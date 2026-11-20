@@ -448,5 +448,105 @@
         "active": true,
         "order": 23,
         "addedAt": "2026-11-19"
+    },
+    {
+        "id": "chu-nghia-xa-hoi-azota",
+        "title": "CHỦ NGHĨA XÃ HỘI AZOTA",
+        "description": "Ngân hàng câu hỏi và đề thi trắc nghiệm ôn tập môn Chủ nghĩa xã hội khoa học dành cho sinh viên EPU trên nền tảng Azota: làm bài trực tuyến, kiểm tra kiến thức và thi thử mô phỏng.",
+        "url": "https://azota.vn/de-thi/jxxfks",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Chủ nghĩa xã hội",
+            "đại cương",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 24,
+        "addedAt": "2026-11-20"
+    },
+    {
+        "id": "dien-tu-cong-nghiep-epu-azota",
+        "title": "ĐIỆN TỬ CÔNG NGHIỆP EPU AZOTA",
+        "description": "Bộ đề thi và câu hỏi ôn tập trắc nghiệm chuyên ngành môn Điện tử công nghiệp EPU trên nền tảng Azota: đầy đủ dạng bài, linh kiện công suất, mạch biến đổi và bài tập thực hành.",
+        "url": "https://azota.vn/de-thi/on9bmr",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Điện tử công nghiệp",
+            "chuyên ngành",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 25,
+        "addedAt": "2026-11-20"
+    },
+    {
+        "id": "ung-dung-cntt-epu-azota",
+        "title": "ỨNG DỤNG CÔNG NGHỆ THÔNG TIN EPU AZOTA",
+        "description": "Hệ thống câu hỏi và đề thi trắc nghiệm môn Ứng dụng Công nghệ thông tin cơ bản & nâng cao EPU trên nền tảng Azota: tin học văn phòng, xử lý dữ liệu và thi thử trực tuyến.",
+        "url": "https://azota.vn/de-thi/lalk42",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Công nghệ thông tin",
+            "đại cương",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 26,
+        "addedAt": "2026-11-20"
+    },
+    {
+        "id": "phap-luat-dai-cuong-epu-azota",
+        "title": "PHÁP LUẬT ĐẠI CƯƠNG EPU AZOTA",
+        "description": "Ngân hàng đề thi và câu hỏi trắc nghiệm ôn tập toàn diện môn Pháp luật đại cương EPU trên nền tảng Azota: tổng hợp lý thuyết, quy định pháp luật và thi thử trắc nghiệm.",
+        "url": "https://azota.vn/de-thi/0wxvbq",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Pháp luật đại cương",
+            "đại cương",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 27,
+        "addedAt": "2026-11-20"
+    },
+    {
+        "id": "tieng-anh-1-azota",
+        "title": "TIẾNG ANH 1 AZOTA",
+        "description": "Bộ đề thi và câu hỏi ôn tập trắc nghiệm môn Tiếng Anh 1 EPU trọn bộ trên nền tảng Azota: ngữ pháp, từ vựng, đọc hiểu và đề thi thử kết thúc học phần.",
+        "url": "https://azota.vn/de-thi/aeiq7v",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Tiếng Anh 1",
+            "đại cương",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 28,
+        "addedAt": "2026-11-20"
     }
 ]

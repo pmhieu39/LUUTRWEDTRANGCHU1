@@ -189,6 +189,31 @@ export interface UpdateItem {
 
 const DEFAULT_UPDATES: UpdateItem[] = [
   {
+    id: 'update-5-de-azota-moi',
+    title: 'Bổ sung 5 bộ đề ôn thi Azota mới: CNXHKH, ĐTCN, UDCNTT, Pháp luật & Tiếng Anh 1',
+    description: 'Cập nhật đồng loạt 5 bộ đề thi trắc nghiệm trực tuyến chất lượng cao trên nền tảng Azota dành riêng cho sinh viên EPU: Chủ nghĩa xã hội, Điện tử công nghiệp, Ứng dụng CNTT, Pháp luật đại cương và Tiếng Anh 1.',
+    timestamp: '20:45 — 20/11/2026',
+    date: '20/11/2026',
+    time: '20:45',
+    type: 'document',
+    badge: '5 Đề thi Azota mới',
+    badgeColor: 'amber',
+    icon: 'azota',
+    link: 'https://azota.vn/de-thi/jxxfks',
+    linkText: 'Chủ nghĩa xã hội Azota',
+    secondaryLink: 'https://azota.vn/de-thi/on9bmr',
+    secondaryLinkText: 'Điện tử công nghiệp Azota',
+    highlights: [
+      "CHỦ NGHĨA XÃ HỘI AZOTA: Ngân hàng câu hỏi trắc nghiệm CNXHKH trọn bộ.",
+      "ĐIỆN TỬ CÔNG NGHIỆP EPU AZOTA: Đề thi và câu hỏi ôn tập chuyên ngành Điện tử công nghiệp.",
+      "ỨNG DỤNG CÔNG NGHỆ THÔNG TIN EPU AZOTA: Đề thi và bài tập trắc nghiệm tin học đại cương.",
+      "PHÁP LUẬT ĐẠI CƯƠNG EPU AZOTA: Ngân hàng trắc nghiệm ôn thi kết thúc học phần.",
+      "TIẾNG ANH 1 AZOTA: Bộ đề ôn tập ngữ pháp, từ vựng và đọc hiểu tiếng Anh chuẩn EPU.",
+      "Nâng tổng số bộ đề trong danh mục 'Azota' lên 7 bộ đề thi phong phú và đa dạng."
+    ],
+    isNew: true
+  },
+  {
     id: 'update-azota-vat-ly-triet',
     title: 'Bổ sung bộ đề thi Azota: "AZOTA VẬT LÝ FULL" & "TRIẾT EPU FULL AZOTA"',
     description: 'Cập nhật 2 bộ đề thi trắc nghiệm trực tuyến chất lượng cao trên nền tảng Azota dành riêng cho sinh viên EPU: AZOTA VẬT LÝ FULL (ngân hàng câu hỏi Vật lý đại cương) và TRIẾT EPU FULL AZOTA (ngân hàng câu hỏi Triết học Mác - Lênin).',
