@@ -57,6 +57,7 @@ import {
   ChevronDown,
   Share2,
   LifeBuoy,
+  MessageCircle,
   Bell,
   BellRing,
   Calendar,
@@ -2510,6 +2511,22 @@ export default function App() {
                       </div>
                       <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
                     </a>
+                    <a
+                      href="https://zaloapp.com/qr/p/1s3zrzv9p5emk?src=qr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="glass-btn p-2.5 text-xs gap-2 w-full justify-between !bg-[#0068FF]/20 hover:!bg-[#0068FF]/30 !border-[#0068FF]/40 text-[#0055D4] dark:text-sky-300"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <MessageCircle className="w-4 h-4 text-[#0068FF] dark:text-sky-400" />
+                        <div className="text-left">
+                          <div className="font-bold">3. Hỗ trợ Zalo</div>
+                          <div className="text-[10px] opacity-80 font-normal">Nhắn tin & hỗ trợ nhanh qua Zalo</div>
+                        </div>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                    </a>
                   </div>
                 )}
               </div>
@@ -2564,7 +2581,7 @@ export default function App() {
               </span>
               <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Google Forms
+                Forms & Zalo
               </span>
             </div>
 
@@ -2617,6 +2634,31 @@ export default function App() {
                   </div>
                 </div>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 dark:group-hover:text-emerald-300 transition-colors shrink-0" />
+              </a>
+
+              {/* Mục phụ 3: Hỗ trợ Zalo */}
+              <a
+                href="https://zaloapp.com/qr/p/1s3zrzv9p5emk?src=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setSupportDropdownOpen(false)}
+                className="group flex items-center justify-between p-2.5 rounded-xl bg-white/50 dark:bg-white/5 hover:bg-[#0068FF]/15 dark:hover:bg-[#0068FF]/25 border border-white/60 dark:border-white/10 hover:border-[#0068FF]/40 transition-all duration-150 shadow-sm"
+                role="menuitem"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-[#0068FF]/15 text-[#0068FF] dark:text-sky-300 group-hover:scale-110 group-hover:bg-[#0068FF] group-hover:text-white transition-all">
+                    <MessageCircle className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-[#0068FF] dark:group-hover:text-sky-300 transition-colors">
+                      Hỗ trợ Zalo
+                    </div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+                      Nhắn tin giải đáp & kết nối trực tiếp qua Zalo
+                    </div>
+                  </div>
+                </div>
+                <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0068FF] dark:group-hover:text-sky-300 transition-colors shrink-0" />
               </a>
             </div>
           </div>,
