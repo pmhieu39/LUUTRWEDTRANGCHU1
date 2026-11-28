@@ -190,6 +190,27 @@ export interface UpdateItem {
 
 const DEFAULT_UPDATES: UpdateItem[] = [
   {
+    id: 'update-an-toan-ky-thuat-epu',
+    title: 'Bổ sung bộ đề thi Azota: "AN TOÀN KỸ THUẬT EPU"',
+    description: 'Cập nhật ngân hàng đề thi và câu hỏi ôn tập trắc nghiệm môn An toàn kỹ thuật EPU trực tuyến trên nền tảng Azota: kiến thức an toàn điện, bảo hộ lao động, quy chuẩn an toàn và thi thử bấm giờ có chấm điểm tự động.',
+    timestamp: '14:05 — 28/11/2026',
+    date: '28/11/2026',
+    time: '14:05',
+    type: 'document',
+    badge: 'Đề thi Azota mới',
+    badgeColor: 'amber',
+    icon: 'azota',
+    link: 'https://azota.vn/vi/de-thi/hlxlzu',
+    linkText: 'Làm đề An Toàn Kỹ Thuật trên Azota',
+    highlights: [
+      "Bổ sung đề thi 'AN TOÀN KỸ THUẬT EPU' trên nền tảng khảo thí Azota.",
+      "Ôn luyện ngân hàng câu hỏi trắc nghiệm an toàn kỹ thuật, an toàn lao động & bảo hộ chuẩn EPU.",
+      "Thi thử trực tuyến với hệ thống bấm giờ và chấm điểm tự động tức thì.",
+      "Nâng tổng số bộ đề trong danh mục 'Azota' lên 8 bộ đề thi phục vụ sinh viên EPU."
+    ],
+    isNew: true
+  },
+  {
     id: 'update-5-de-azota-moi',
     title: 'Bổ sung 5 bộ đề ôn thi Azota mới: CNXHKH, ĐTCN, UDCNTT, Pháp luật & Tiếng Anh 1',
     description: 'Cập nhật đồng loạt 5 bộ đề thi trắc nghiệm trực tuyến chất lượng cao trên nền tảng Azota dành riêng cho sinh viên EPU: Chủ nghĩa xã hội, Điện tử công nghiệp, Ứng dụng CNTT, Pháp luật đại cương và Tiếng Anh 1.',
