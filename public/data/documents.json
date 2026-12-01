@@ -550,14 +550,15 @@
         "addedAt": "2026-11-20"
     },
     {
-        "id": "an-toan-ky-thuat-epu-azota",
-        "title": "AN TOÀN KỸ THUẬT EPU",
-        "description": "Bộ đề thi và câu hỏi ôn tập trắc nghiệm môn An toàn kỹ thuật EPU trên nền tảng Azota: an toàn điện, an toàn lao động, phòng chống cháy nổ, bảo hộ lao động và thi thử trắc nghiệm trực tuyến.",
-        "url": "https://azota.vn/vi/de-thi/hlxlzu",
+        "id": "ky-thuat-an-toan-1-azota",
+        "title": "KỸ THUẬT AN TOÀN 1 AZOTA",
+        "description": "Bộ đề thi và câu hỏi ôn tập trắc nghiệm môn Kỹ thuật an toàn 1 EPU trên nền tảng Azota: an toàn điện, an toàn lao động, phòng chống cháy nổ, bảo hộ lao động và thi thử trắc nghiệm trực tuyến.",
+        "url": "https://azota.vn/de-thi/hlxlzu",
         "category": "azota",
         "tags": [
             "Azota",
-            "An toàn kỹ thuật",
+            "Kỹ thuật an toàn 1",
+            "Kỹ thuật an toàn",
             "chuyên ngành",
             "EPU",
             "Ôn thi"
@@ -567,6 +568,6 @@
         "isNew": true,
         "active": true,
         "order": 29,
-        "addedAt": "2026-11-28"
+        "addedAt": "2026-12-01"
     }
 ]
