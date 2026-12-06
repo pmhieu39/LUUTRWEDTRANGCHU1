@@ -191,22 +191,21 @@ export interface UpdateItem {
 const DEFAULT_UPDATES: UpdateItem[] = [
   {
     id: 'update-ky-thuat-an-toan-1-azota',
-    title: 'Bổ sung bộ đề thi Azota: "KỸ THUẬT AN TOÀN 1 AZOTA"',
-    description: 'Cập nhật ngân hàng đề thi và câu hỏi ôn tập trắc nghiệm môn Kỹ thuật an toàn 1 EPU trực tuyến trên nền tảng Azota: kiến thức an toàn điện, bảo hộ lao động, quy chuẩn an toàn và thi thử bấm giờ có chấm điểm tự động.',
-    timestamp: '11:16 — 01/12/2026',
-    date: '01/12/2026',
-    time: '11:16',
+    title: 'Cập nhật danh mục đề Azota: "KỸ THUẬT AN TOÀN (LÝ THUYẾT & TÍNH TOÁN)"',
+    description: 'Thay thế link cũ bằng cổng danh mục tổng hợp 2 bộ đề thi trắc nghiệm Azota môn Kỹ thuật an toàn EPU gồm phần Lý thuyết và phần Tính toán, thuận tiện tra cứu và làm bài trực tuyến.',
+    timestamp: '15:05 — 06/12/2026',
+    date: '06/12/2026',
+    time: '15:05',
     type: 'document',
     badge: 'Đề thi Azota mới',
     badgeColor: 'amber',
     icon: 'azota',
-    link: 'https://azota.vn/de-thi/hlxlzu',
-    linkText: 'Làm đề Kỹ Thuật An Toàn 1 trên Azota',
+    link: 'https://kythuatantoan1.pages.dev/',
+    linkText: 'Mở danh mục Kỹ Thuật An Toàn Azota',
     highlights: [
-      "Bổ sung đề thi 'KỸ THUẬT AN TOÀN 1 AZOTA' trên nền tảng khảo thí Azota.",
-      "Ôn luyện ngân hàng câu hỏi trắc nghiệm kỹ thuật an toàn 1, an toàn lao động & bảo hộ chuẩn EPU.",
-      "Thi thử trực tuyến với hệ thống bấm giờ và chấm điểm tự động tức thì.",
-      "Nâng tổng số bộ đề trong danh mục 'Azota' lên 8 bộ đề thi phục vụ sinh viên EPU."
+      "Gộp trọn bộ 2 đề Azota: Lý thuyết Kỹ thuật an toàn & Tính toán Kỹ thuật an toàn vào 1 trang danh mục riêng.",
+      "Giao diện gọn nhẹ, lọc nhanh theo nhóm Lý thuyết / Tính toán và có nút quay về Trang chủ.",
+      "Thay thế hoàn toàn link Azota Kỹ thuật an toàn cũ trên hệ thống."
     ],
     isNew: true
   },
