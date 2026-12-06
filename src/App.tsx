@@ -356,6 +356,9 @@ function extractHostname(rawUrl: string): string {
   if (!rawUrl) return 'nguồn-học-tập';
   const trimmed = rawUrl.trim();
   const lower = trimmed.toLowerCase();
+  if (lower.endsWith('.zip') || lower.endsWith('.rar') || lower.endsWith('.7z')) {
+    return 'Tải trực tiếp (.ZIP)';
+  }
   if (lower.endsWith('.ppt') || lower.endsWith('.pptx')) {
     return 'Slide Bài giảng PPT';
   }
@@ -1241,6 +1244,18 @@ export default function App() {
       recordDocumentVisit(doc);
 
       const targetUrl = resolveDocumentUrl(doc.url);
+      const lowerUrl = doc.url.split('?')[0].split('#')[0].trim().toLowerCase();
+      if (lowerUrl.endsWith('.zip') || lowerUrl.endsWith('.rar') || lowerUrl.endsWith('.7z')) {
+        const a = document.createElement('a');
+        a.href = targetUrl;
+        a.download = doc.url.split('/').pop() || 'download.zip';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        addToast(`Đang tải về "${doc.title}"...`, 'success');
+        return;
+      }
+
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     },
     [addToast, handlePreviewPdf, recordDocumentVisit]
@@ -3487,6 +3502,9 @@ export default function App() {
                                   rel="noopener noreferrer"
                                   onClick={(e) => {
                                     e.stopPropagation();
+                                    if (/\.(zip|rar|7z)$/i.test(doc.url.split('?')[0])) {
+                                      e.preventDefault();
+                                    }
                                     handleOpenDocument(doc);
                                   }}
                                   className={`glass-btn gap-1.5 px-4 py-2 text-xs ${
@@ -3496,6 +3514,8 @@ export default function App() {
                                   <span>
                                     {doc.active === false
                                       ? 'Mở (Tạm ngưng)'
+                                      : /\.(zip|rar|7z)$/i.test(doc.url.split('?')[0])
+                                      ? 'Tải về máy (.ZIP)'
                                       : doc.format === 'ppt'
                                       ? 'Tải bài giảng (.PPT)'
                                       : 'Mở tài liệu'}
@@ -3676,6 +3696,9 @@ export default function App() {
                               rel="noopener noreferrer"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                if (/\.(zip|rar|7z)$/i.test(doc.url.split('?')[0])) {
+                                  e.preventDefault();
+                                }
                                 handleOpenDocument(doc);
                               }}
                               className={`glass-btn gap-1.5 px-4 py-2.5 text-xs ${
@@ -3685,6 +3708,8 @@ export default function App() {
                               <span>
                                 {doc.active === false
                                   ? 'Mở (Tạm ngưng)'
+                                  : /\.(zip|rar|7z)$/i.test(doc.url.split('?')[0])
+                                  ? 'Tải về máy (.ZIP)'
                                   : doc.format === 'ppt'
                                   ? 'Tải bài giảng (.PPT)'
                                   : 'Mở tài liệu'}

@@ -570,5 +570,24 @@
         "active": true,
         "order": 29,
         "addedAt": "2026-12-06"
+    },
+    {
+        "id": "google-pro",
+        "title": "GOOGLE PRO",
+        "description": "Bộ công cụ Google Pro (tệp nén .ZIP) — nhấn trực tiếp vào mục để tải về máy tính ngay lập tức.",
+        "url": "/documents/google-pro.zip",
+        "category": "cong-cu",
+        "tags": [
+            "Google Pro",
+            "Công cụ",
+            "Tải về",
+            "ZIP"
+        ],
+        "icon": "download",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 30,
+        "addedAt": "2026-12-06"
     }
 ]
