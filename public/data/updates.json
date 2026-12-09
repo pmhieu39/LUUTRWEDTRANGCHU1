@@ -1,5 +1,25 @@
 [
   {
+    "id": "update-dien-tu-cong-nghiep-epu-chuong-1-7",
+    "title": "Bổ sung danh mục đề Azota: \"ĐIỆN TỬ CÔNG NGHIỆP EPU (CHƯƠNG 1 – 7)\"",
+    "description": "Cập nhật cổng danh mục tổng hợp trọn bộ 7 đề trắc nghiệm Azota môn Điện tử công nghiệp EPU chia chi tiết từ Chương 1 đến Chương 7, hỗ trợ tra cứu và ôn thi trực tuyến nhanh chóng.",
+    "timestamp": "11:25 — 09/12/2026",
+    "date": "09/12/2026",
+    "time": "11:25",
+    "type": "document",
+    "badge": "Đề thi Azota mới",
+    "badgeColor": "amber",
+    "icon": "azota",
+    "link": "https://dientucongnghiep1.pages.dev/",
+    "linkText": "Mở danh mục Điện Tử Công Nghiệp EPU",
+    "highlights": [
+      "Tổng hợp đầy đủ 7 bộ đề trắc nghiệm Azota từ Chương 1 đến Chương 7 môn Điện tử công nghiệp EPU.",
+      "Giao diện web danh mục gọn nhẹ, hỗ trợ lọc nhanh từng chương và có nút quay về Trang chủ.",
+      "Thuận tiện ôn luyện từng chương trước khi làm đề tổng hợp kết thúc học phần."
+    ],
+    "isNew": true
+  },
+  {
     "id": "update-ky-thuat-an-toan-1-azota",
     "title": "Cập nhật danh mục đề Azota: \"KỸ THUẬT AN TOÀN (LÝ THUYẾT & TÍNH TOÁN)\"",
     "description": "Thay thế link cũ bằng cổng danh mục tổng hợp 2 bộ đề thi trắc nghiệm Azota môn Kỹ thuật an toàn EPU gồm phần Lý thuyết và phần Tính toán, thuận tiện tra cứu và làm bài trực tuyến.",

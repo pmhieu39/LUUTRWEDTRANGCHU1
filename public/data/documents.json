@@ -589,5 +589,26 @@
         "active": true,
         "order": 30,
         "addedAt": "2026-12-06"
+    },
+    {
+        "id": "dien-tu-cong-nghiep-epu-chuong-1-7",
+        "title": "ĐIỆN TỬ CÔNG NGHIỆP EPU (CHƯƠNG 1 – 7)",
+        "description": "Cổng danh mục tổng hợp đầy đủ 7 bộ đề thi trắc nghiệm Azota môn Điện tử công nghiệp EPU lần lượt từ Chương 1 đến Chương 7, dễ dàng chọn chương và ôn luyện trực tuyến.",
+        "url": "https://dientucongnghiep1.pages.dev/",
+        "category": "azota",
+        "tags": [
+            "Azota",
+            "Điện tử công nghiệp",
+            "Chương 1 đến 7",
+            "chuyên ngành",
+            "EPU",
+            "Ôn thi"
+        ],
+        "icon": "azota",
+        "featured": true,
+        "isNew": true,
+        "active": true,
+        "order": 31,
+        "addedAt": "2026-12-09"
     }
 ]
